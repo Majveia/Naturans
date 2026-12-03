@@ -27,9 +27,10 @@ for (const name of SETS.selftest) {
     else if (k === 'pop') got = c.pop ? !c.pop.pass : false;
     else if (k === 'phoneBudget') got = c.budget_phone ? c.budget_phone.pass : null;
     else if (k === 'ui') got = c.ui.pass;
+    else if (k === 'exposure') got = c.exposure.pass;
     const pass = got === want;
     ok = ok && pass;
-    const detail = { banding: c.banding.detail, haze: c.black.detail, pop: c.pop?.detail || `worst/frame=${c.pop?.worstPerFrame?.toFixed?.(2)}`, phoneBudget: `gpu≈${c.budget_phone?.gpuMs}ms`, ui: c.ui?.detail }[k];
+    const detail = { banding: c.banding.detail, haze: c.black.detail, pop: c.pop?.detail || `worst/frame=${c.pop?.worstPerFrame?.toFixed?.(2)}`, phoneBudget: `gpu≈${c.budget_phone?.gpuMs}ms`, ui: c.ui?.detail, exposure: c.exposure?.detail }[k];
     rows.push(`${pass ? 'PASS' : 'FAIL'}  ${name.padEnd(20)} ${k}: expected ${want}, got ${got}  ${detail || ''}`);
   }
 }

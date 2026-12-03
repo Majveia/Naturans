@@ -28,6 +28,10 @@
      "pass": true,
      "detail": ""
     },
+    "exposure": {
+     "pass": true,
+     "detail": ""
+    },
     "banding": {
      "pass": true,
      "detail": ""
@@ -55,6 +59,10 @@
    "pass": false,
    "checks": {
     "black": {
+     "pass": true,
+     "detail": ""
+    },
+    "exposure": {
      "pass": true,
      "detail": ""
     },
@@ -88,6 +96,10 @@
      "pass": true,
      "detail": ""
     },
+    "exposure": {
+     "pass": true,
+     "detail": ""
+    },
     "banding": {
      "pass": true,
      "detail": ""
@@ -115,6 +127,10 @@
    "pass": false,
    "checks": {
     "black": {
+     "pass": true,
+     "detail": ""
+    },
+    "exposure": {
      "pass": true,
      "detail": ""
     },
@@ -148,6 +164,10 @@
      "pass": true,
      "detail": ""
     },
+    "exposure": {
+     "pass": true,
+     "detail": ""
+    },
     "banding": {
      "pass": true,
      "detail": ""
@@ -175,6 +195,10 @@
    "pass": false,
    "checks": {
     "black": {
+     "pass": true,
+     "detail": ""
+    },
+    "exposure": {
      "pass": true,
      "detail": ""
     },
@@ -208,6 +232,10 @@
      "pass": true,
      "detail": ""
     },
+    "exposure": {
+     "pass": true,
+     "detail": ""
+    },
     "banding": {
      "pass": true,
      "detail": ""
@@ -235,6 +263,10 @@
    "pass": false,
    "checks": {
     "black": {
+     "pass": true,
+     "detail": ""
+    },
+    "exposure": {
      "pass": true,
      "detail": ""
     },
@@ -268,6 +300,10 @@
      "pass": true,
      "detail": ""
     },
+    "exposure": {
+     "pass": false,
+     "detail": "entry-01.png:dead(p99.9=0),entry-02.png:dead(p99.9=0)"
+    },
     "banding": {
      "pass": true,
      "detail": ""
@@ -297,6 +333,10 @@
     "black": {
      "pass": true,
      "detail": ""
+    },
+    "exposure": {
+     "pass": false,
+     "detail": "landscape-01.png:dead(p99.9=13)"
     },
     "banding": {
      "pass": true,
@@ -328,6 +368,10 @@
      "pass": true,
      "detail": ""
     },
+    "exposure": {
+     "pass": false,
+     "detail": "street-01.png:clip 3.3%,street-02.png:clip 3.2%"
+    },
     "banding": {
      "pass": true,
      "detail": ""
@@ -355,6 +399,10 @@
    "pass": false,
    "checks": {
     "black": {
+     "pass": true,
+     "detail": ""
+    },
+    "exposure": {
      "pass": true,
      "detail": ""
     },
@@ -387,6 +435,10 @@
     "black": {
      "pass": true,
      "detail": ""
+    },
+    "exposure": {
+     "pass": false,
+     "detail": "signature-13.png:dead(p99.9=33),signature-14.png:dead(p99.9=0),signature-15.png:clip 2.9%,signature-16.png:clip 3.2%"
     },
     "banding": {
      "pass": true,

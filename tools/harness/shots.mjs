@@ -14,7 +14,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const GATES = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/harness/gates.json'), 'utf8'));
 
 export const SETS = {
-  selftest: ['st-gradient-raw', 'st-gradient-dither', 'st-haze', 'st-void-clean', 'st-pop-hard', 'st-pop-fade', 'st-heavy', 'st-light', 'st-ui-big', 'st-ui-small'],
+  selftest: ['st-gradient-raw', 'st-gradient-dither', 'st-haze', 'st-void-clean', 'st-pop-hard', 'st-pop-fade', 'st-heavy', 'st-light', 'st-ui-big', 'st-ui-small', 'st-dead', 'st-blown'],
   golden: ['web-wide', 'web-filament', 'group', 'galaxy', 'disk', 'nebula', 'system', 'planet-orbit', 'entry', 'landscape', 'street', 'drive'],
   signature: ['signature'],
 };

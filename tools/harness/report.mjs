@@ -21,6 +21,10 @@ export function evaluate(dir, { tests = null } = {}) {
     const voidFail = voidShot ? m.filter((x) => x.black.zeroFrac < GATES.black.voidZeroFracMin) : [];
     checks.black = { pass: hazeImgs.length === 0 && voidFail.length === 0,
       detail: hazeImgs.length || voidFail.length ? `haze:${hazeImgs.map((x) => x.file).join(',')} void:${voidFail.map((x) => `${x.file}(${(x.black.zeroFrac * 100).toFixed(1)}%)`).join(',')}` : '' };
+    const dead = m.filter((x) => x.clip.p999 !== undefined && x.clip.p999 < GATES.exposure.minP999);
+    const blown = m.filter((x) => x.clip.clipFrac > GATES.exposure.maxClipFrac);
+    checks.exposure = { pass: dead.length === 0 && blown.length === 0,
+      detail: [...dead.map((x) => `${x.file}:dead(p99.9=${x.clip.p999})`), ...blown.map((x) => `${x.file}:clip ${(x.clip.clipFrac * 100).toFixed(1)}%`)].join(',') };
     const bandImgs = m.filter((x) => x.banding.area >= GATES.banding.minArea && x.banding.score > GATES.banding.scoreMax);
     checks.banding = { pass: bandImgs.length === 0, detail: bandImgs.map((x) => `${x.file}:${x.banding.score.toFixed(2)}@${(x.banding.area * 100).toFixed(1)}%`).join(',') };
     if (rec.pop) {
@@ -63,7 +67,7 @@ export function evaluate(dir, { tests = null } = {}) {
 }
 
 export function toMarkdown(rep) {
-  const cols = ['black', 'banding', 'pop', 'ui', 'budget_desktop', 'budget_phone'];
+  const cols = ['black', 'banding', 'exposure', 'pop', 'ui', 'budget_desktop', 'budget_phone'];
   let md = `# Report ${rep.iter} — ${rep.pass ? 'PASS' : 'FAIL'}\n\n`;
   md += `| shot | ${cols.join(' | ')} | desktop gpu≈ms | phone gpu≈ms |\n|---|${cols.map(() => '---').join('|')}|---|---|\n`;
   for (const [name, s] of Object.entries(rep.shots)) {

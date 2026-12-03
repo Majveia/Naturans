@@ -7,5 +7,6 @@
   "pop":     { "resolution": [640, 360], "step": 0.25, "fps": 60, "tau": 4.0 },
   "black":   { "voidZeroFracMin": 0.05, "hazeDarkMinFrac": 0.05 },
   "banding": { "scoreMax": 0.35, "minArea": 0.02 },
-  "ui":      { "maxCoverage": 0.05, "minTouchPx": 44 }
+  "ui":      { "maxCoverage": 0.05, "minTouchPx": 44 },
+  "exposure": { "_doc": "dead frame: the brightest 0.1% of pixels stay below minP999 (nothing reads); blown: more than maxClipFrac of the frame clips to 255", "minP999": 40, "maxClipFrac": 0.02 }
 }

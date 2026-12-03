@@ -77,7 +77,8 @@ def banding_metrics(rgb):
 
 
 def clip_metrics(rgb):
-    return {"clipFrac": float((rgb.max(axis=2) >= 255).mean())}
+    L = rgb.max(axis=2)
+    return {"clipFrac": float((L >= 255).mean()), "p999": float(np.percentile(L, 99.9))}
 
 
 def analyse(path):

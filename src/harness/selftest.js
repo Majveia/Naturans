@@ -46,13 +46,15 @@ export const SELFTEST_SHOTS = {
   'st-gradient-raw': { expect: { banding: true } },
   'st-gradient-dither': { expect: { banding: false } },
   'st-haze': { expect: { haze: true }, void: true },
-  'st-void-clean': { expect: { haze: false }, void: true },
+  'st-void-clean': { expect: { haze: false, exposure: true }, void: true },
   'st-pop-hard': { expect: { pop: true }, pop: { t0: 3.5, t1: 7.5 } },
   'st-pop-fade': { expect: { pop: false }, pop: { t0: 3.5, t1: 7.5 } },
   'st-heavy': { expect: { phoneBudget: false } },
   'st-light': { expect: { phoneBudget: true } },
   'st-ui-big': { expect: { ui: false } },
   'st-ui-small': { expect: { ui: true } },
+  'st-dead': { expect: { exposure: false } },
+  'st-blown': { expect: { exposure: false } },
 };
 
 export class SelfTestWorld {
@@ -93,6 +95,13 @@ export class SelfTestWorld {
           o = vec4(fract(a.rgb) * 0.02, 1.0); }`, { u: { value: 0 } }));
     } else if (n === 'st-ui-big' || n === 'st-ui-small') {
       this.scene.add(starfield(2000, 5));
+    } else if (n === 'st-dead') {
+      // The 'all-black frame' defect: a faint sub-visible field, nothing reaches the eye.
+      this.scene.add(quad(`in vec2 vUv; out vec4 o; void main(){ o = vec4(vec3(0.004 * vUv.x), 1.0); }`));
+    } else if (n === 'st-blown') {
+      // Blown highlights: a third of the frame clips to white.
+      this.scene.add(starfield(2000, 9));
+      this.scene.add(quad(`in vec2 vUv; out vec4 o; void main(){ o = vec4(vec3(vUv.x > 0.66 ? 4.0 : 0.0), 1.0); }`, {}, { blending: THREE.AdditiveBlending, transparent: true }));
     }
   }
 
