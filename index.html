@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Naturans</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; overscroll-behavior: none; }
+    body { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    canvas#view { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; background: #000; }
+    #ui { position: fixed; inset: 0; pointer-events: none; font: 500 11px/1.2 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+          color: rgba(235, 238, 245, 0.82); letter-spacing: 0.06em; }
+  </style>
+  <script type="importmap">
+  { "imports": {
+      "three": "./node_modules/three/build/three.module.js",
+      "three/addons/": "./node_modules/three/examples/jsm/"
+  } }
+  </script>
+</head>
+<body>
+  <canvas id="view"></canvas>
+  <div id="ui"></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
