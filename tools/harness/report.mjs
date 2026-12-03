@@ -34,6 +34,11 @@ export function evaluate(dir, { tests = null } = {}) {
       checks.ui = { pass: area <= GATES.ui.maxCoverage && smallTouch.length === 0, coverage: +area.toFixed(4),
         detail: `${(area * 100).toFixed(2)}% visible${smallTouch.length ? `; touch<44px: ${smallTouch.map((r) => `${r.role}(${r.w}x${r.h})`).join(',')}` : ''}` };
     }
+    // A gate that was not run cannot pass (partial runs such as --no-timing / --no-pop are marked).
+    if (rec.meta.pop && !rec.pop) checks.pop = { pass: false, detail: 'not run' };
+    if ((rec.meta.timing || []).length && !Object.keys(rec.timing || {}).length) {
+      for (const tier of Object.keys(GATES.tiers)) checks[`budget_${tier}`] = { pass: false, detail: 'not measured' };
+    }
     for (const [tier, t] of Object.entries(rec.timing || {})) {
       const g = GATES.tiers[tier];
       const fails = [];
@@ -63,7 +68,7 @@ export function toMarkdown(rep) {
   md += `| shot | ${cols.join(' | ')} | desktop gpu≈ms | phone gpu≈ms |\n|---|${cols.map(() => '---').join('|')}|---|---|\n`;
   for (const [name, s] of Object.entries(rep.shots)) {
     const c = s.checks;
-    md += `| ${name} | ${cols.map((k) => (c[k] ? (c[k].pass ? 'ok' : `**FAIL** ${c[k].detail || ''}`) : '–')).join(' | ')} | ${c.budget_desktop ? c.budget_desktop.gpuMs : '–'} | ${c.budget_phone ? c.budget_phone.gpuMs : '–'} |\n`;
+    md += `| ${name} | ${cols.map((k) => (c[k] ? (c[k].pass ? 'ok' : `**FAIL** ${c[k].detail || ''}`) : '–')).join(' | ')} | ${c.budget_desktop?.gpuMs ?? '–'} | ${c.budget_phone?.gpuMs ?? '–'} |\n`;
   }
   if (rep.consoleErrors.length) md += `\nConsole errors:\n\n${rep.consoleErrors.map((e) => `- ${e}`).join('\n')}\n`;
   if (rep.testsPass !== null) md += `\nInvariant tests: ${rep.testsPass ? 'PASS' : 'FAIL'}\n`;

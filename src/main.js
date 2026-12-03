@@ -4,6 +4,7 @@ import { installHarness } from './harness/api.js';
 
 const params = new URLSearchParams(location.search);
 const harness = params.has('harness');
+const bench = params.has('bench');
 const canvas = document.getElementById('view');
 const uiRoot = document.getElementById('ui');
 
@@ -53,6 +54,8 @@ if (harness) {
   const w = Number(params.get('w') || innerWidth), h = Number(params.get('h') || innerHeight);
   app.resize(w, h, 1, 1);
   installHarness(app);
+} else if (bench) {
+  import('./bench/bench.js').then((m) => m.runBench(app));
 } else {
   start();
 }

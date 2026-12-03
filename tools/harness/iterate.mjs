@@ -32,7 +32,8 @@ if (met.status !== 0) { console.error('metrics failed'); process.exit(1); }
 let tests = null;
 if (!has('--no-tests')) {
   log('invariants');
-  const r = spawnSync(process.execPath, ['--test', '--test-reporter=tap', path.join(ROOT, 'test')], { encoding: 'utf8', maxBuffer: 64 << 20 });
+  // Unit invariants only (test/*.test.mjs); browser e2e tests (test/e2e) run via `npm run e2e`.
+  const r = spawnSync(process.execPath, ['--test', '--test-reporter=tap', 'test/*.test.mjs'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 << 20 });
   const outp = (r.stdout || '') + (r.stderr || '');
   const passN = +(outp.match(/^# pass (\d+)/m) || [0, 0])[1];
   const failN = +(outp.match(/^# fail (\d+)/m) || [0, 0])[1];

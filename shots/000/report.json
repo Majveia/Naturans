@@ -1,0 +1,415 @@
+{
+ "iter": "000",
+ "date": "2026-12-03T17:17:38.720Z",
+ "pass": false,
+ "testsPass": true,
+ "consoleErrors": [],
+ "calibration": {
+  "desktop": {
+   "w": 1920,
+   "h": 1080,
+   "passMs": 6.423999999999069,
+   "gflops": 20.205570877786442,
+   "fillMpix": 322.7895392279422
+  },
+  "phone": {
+   "w": 1560,
+   "h": 720,
+   "passMs": 4.759999999997672,
+   "gflops": 17.723577619970605,
+   "fillMpix": 235.96638655473726
+  }
+ },
+ "shots": {
+  "web-wide": {
+   "pass": false,
+   "checks": {
+    "black": {
+     "pass": true,
+     "detail": ""
+    },
+    "banding": {
+     "pass": true,
+     "detail": ""
+    },
+    "ui": {
+     "pass": true,
+     "coverage": 0,
+     "detail": "0.00% visible"
+    },
+    "pop": {
+     "pass": false,
+     "detail": "not run"
+    },
+    "budget_desktop": {
+     "pass": false,
+     "detail": "not measured"
+    },
+    "budget_phone": {
+     "pass": false,
+     "detail": "not measured"
+    }
+   }
+  },
+  "web-filament": {
+   "pass": false,
+   "checks": {
+    "black": {
+     "pass": true,
+     "detail": ""
+    },
+    "banding": {
+     "pass": true,
+     "detail": ""
+    },
+    "ui": {
+     "pass": true,
+     "coverage": 0,
+     "detail": "0.00% visible"
+    },
+    "pop": {
+     "pass": false,
+     "detail": "not run"
+    },
+    "budget_desktop": {
+     "pass": false,
+     "detail": "not measured"
+    },
+    "budget_phone": {
+     "pass": false,
+     "detail": "not measured"
+    }
+   }
+  },
+  "group": {
+   "pass": false,
+   "checks": {
+    "black": {
+     "pass": true,
+     "detail": ""
+    },
+    "banding": {
+     "pass": true,
+     "detail": ""
+    },
+    "ui": {
+     "pass": true,
+     "coverage": 0,
+     "detail": "0.00% visible"
+    },
+    "pop": {
+     "pass": false,
+     "detail": "not run"
+    },
+    "budget_desktop": {
+     "pass": false,
+     "detail": "not measured"
+    },
+    "budget_phone": {
+     "pass": false,
+     "detail": "not measured"
+    }
+   }
+  },
+  "galaxy": {
+   "pass": false,
+   "checks": {
+    "black": {
+     "pass": true,
+     "detail": ""
+    },
+    "banding": {
+     "pass": true,
+     "detail": ""
+    },
+    "ui": {
+     "pass": true,
+     "coverage": 0,
+     "detail": "0.00% visible"
+    },
+    "pop": {
+     "pass": false,
+     "detail": "not run"
+    },
+    "budget_desktop": {
+     "pass": false,
+     "detail": "not measured"
+    },
+    "budget_phone": {
+     "pass": false,
+     "detail": "not measured"
+    }
+   }
+  },
+  "disk": {
+   "pass": false,
+   "checks": {
+    "black": {
+     "pass": true,
+     "detail": ""
+    },
+    "banding": {
+     "pass": true,
+     "detail": ""
+    },
+    "ui": {
+     "pass": true,
+     "coverage": 0,
+     "detail": "0.00% visible"
+    },
+    "pop": {
+     "pass": false,
+     "detail": "not run"
+    },
+    "budget_desktop": {
+     "pass": false,
+     "detail": "not measured"
+    },
+    "budget_phone": {
+     "pass": false,
+     "detail": "not measured"
+    }
+   }
+  },
+  "nebula": {
+   "pass": false,
+   "checks": {
+    "black": {
+     "pass": true,
+     "detail": ""
+    },
+    "banding": {
+     "pass": true,
+     "detail": ""
+    },
+    "ui": {
+     "pass": true,
+     "coverage": 0,
+     "detail": "0.00% visible"
+    },
+    "pop": {
+     "pass": false,
+     "detail": "not run"
+    },
+    "budget_desktop": {
+     "pass": false,
+     "detail": "not measured"
+    },
+    "budget_phone": {
+     "pass": false,
+     "detail": "not measured"
+    }
+   }
+  },
+  "system": {
+   "pass": false,
+   "checks": {
+    "black": {
+     "pass": true,
+     "detail": ""
+    },
+    "banding": {
+     "pass": true,
+     "detail": ""
+    },
+    "ui": {
+     "pass": true,
+     "coverage": 0,
+     "detail": "0.00% visible"
+    },
+    "pop": {
+     "pass": false,
+     "detail": "not run"
+    },
+    "budget_desktop": {
+     "pass": false,
+     "detail": "not measured"
+    },
+    "budget_phone": {
+     "pass": false,
+     "detail": "not measured"
+    }
+   }
+  },
+  "planet-orbit": {
+   "pass": false,
+   "checks": {
+    "black": {
+     "pass": true,
+     "detail": ""
+    },
+    "banding": {
+     "pass": true,
+     "detail": ""
+    },
+    "ui": {
+     "pass": true,
+     "coverage": 0,
+     "detail": "0.00% visible"
+    },
+    "pop": {
+     "pass": false,
+     "detail": "not run"
+    },
+    "budget_desktop": {
+     "pass": false,
+     "detail": "not measured"
+    },
+    "budget_phone": {
+     "pass": false,
+     "detail": "not measured"
+    }
+   }
+  },
+  "entry": {
+   "pass": false,
+   "checks": {
+    "black": {
+     "pass": true,
+     "detail": ""
+    },
+    "banding": {
+     "pass": true,
+     "detail": ""
+    },
+    "ui": {
+     "pass": true,
+     "coverage": 0,
+     "detail": "0.00% visible"
+    },
+    "pop": {
+     "pass": false,
+     "detail": "not run"
+    },
+    "budget_desktop": {
+     "pass": false,
+     "detail": "not measured"
+    },
+    "budget_phone": {
+     "pass": false,
+     "detail": "not measured"
+    }
+   }
+  },
+  "landscape": {
+   "pass": false,
+   "checks": {
+    "black": {
+     "pass": true,
+     "detail": ""
+    },
+    "banding": {
+     "pass": true,
+     "detail": ""
+    },
+    "ui": {
+     "pass": true,
+     "coverage": 0,
+     "detail": "0.00% visible"
+    },
+    "pop": {
+     "pass": false,
+     "detail": "not run"
+    },
+    "budget_desktop": {
+     "pass": false,
+     "detail": "not measured"
+    },
+    "budget_phone": {
+     "pass": false,
+     "detail": "not measured"
+    }
+   }
+  },
+  "street": {
+   "pass": false,
+   "checks": {
+    "black": {
+     "pass": true,
+     "detail": ""
+    },
+    "banding": {
+     "pass": true,
+     "detail": ""
+    },
+    "ui": {
+     "pass": true,
+     "coverage": 0,
+     "detail": "0.00% visible"
+    },
+    "pop": {
+     "pass": false,
+     "detail": "not run"
+    },
+    "budget_desktop": {
+     "pass": false,
+     "detail": "not measured"
+    },
+    "budget_phone": {
+     "pass": false,
+     "detail": "not measured"
+    }
+   }
+  },
+  "drive": {
+   "pass": false,
+   "checks": {
+    "black": {
+     "pass": true,
+     "detail": ""
+    },
+    "banding": {
+     "pass": true,
+     "detail": ""
+    },
+    "ui": {
+     "pass": true,
+     "coverage": 0,
+     "detail": "0.00% visible"
+    },
+    "pop": {
+     "pass": false,
+     "detail": "not run"
+    },
+    "budget_desktop": {
+     "pass": false,
+     "detail": "not measured"
+    },
+    "budget_phone": {
+     "pass": false,
+     "detail": "not measured"
+    }
+   }
+  },
+  "signature": {
+   "pass": false,
+   "checks": {
+    "black": {
+     "pass": true,
+     "detail": ""
+    },
+    "banding": {
+     "pass": true,
+     "detail": ""
+    },
+    "ui": {
+     "pass": true,
+     "coverage": 0,
+     "detail": "0.00% visible"
+    },
+    "pop": {
+     "pass": false,
+     "detail": "not run"
+    },
+    "budget_desktop": {
+     "pass": false,
+     "detail": "not measured"
+    },
+    "budget_phone": {
+     "pass": false,
+     "detail": "not measured"
+    }
+   }
+  }
+ }
+}

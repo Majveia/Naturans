@@ -1,0 +1,12 @@
+{
+ "iter": "000",
+ "prev": null,
+ "round": null,
+ "date": "2026-12-03T17:18:56.023Z",
+ "commit": "f4aff8a",
+ "seconds": 78,
+ "gatesPass": false,
+ "testsPass": true,
+ "critic": null,
+ "note": "baseline skeleton: stills + image gates only (timing and pop audit not run)"
+}

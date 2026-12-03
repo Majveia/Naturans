@@ -1,0 +1,16 @@
+{
+ "pass": true,
+ "passed": 9,
+ "failed": 0,
+ "lines": [
+  "ok 1 - player: 1000 random spawns never below terrain (> 0.01 m) or inside buildings",
+  "ok 2 - vehicle: 1000 random spawns never below terrain (> 0.03 m) or inside buildings",
+  "ok 3 - collision check catches a broken ground function (mutant sinks 0.5 m)",
+  "ok 4 - Kepler conversion round-trips",
+  "ok 5 - energy drift |ΔE/E| < 1e-7 over 300 years (yoshida4, dt = 0.1 d, star + 4 planets + moon)",
+  "ok 6 - energy check catches a bad integrator (explicit Euler must fail)",
+  "ok 7 - orbits stable: planet semi-major axes within 1% over 2000 years, moon bound",
+  "ok 8 - moon Osk stays bound to Veyra with stable orbit over 200 years",
+  "ok 9 - ephemeris is a pure, continuous function of time"
+ ]
+}

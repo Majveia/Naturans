@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 import { writeScoreboard, loadLog, saveLog } from './scoreboard.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -50,4 +51,6 @@ L.iterations = L.iterations.filter((x) => x.iter !== iter);
 L.iterations.push(entry);
 saveLog(L);
 writeScoreboard();
+// Kept iterations are archived as JPEG (committed); full PNGs stay local.
+if (kept) spawnSync('python3', [path.join(ROOT, 'tools/harness/archive.py'), path.join(ROOT, 'shots', iter)], { stdio: 'inherit' });
 console.log(JSON.stringify({ iter, kept, reasons }, null, 1));

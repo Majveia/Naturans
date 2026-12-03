@@ -165,3 +165,5 @@ tools/harness/selftest-last.txt
 shots/**/*.png
 shots/peek/
 .critic/
+# Agent worktrees.
+.claude/worktrees/

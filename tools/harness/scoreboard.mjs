@@ -54,7 +54,7 @@ export function writeScoreboard() {
   for (const x of it) {
     const c = x.critic ? `${x.critic.winner} (${x.critic.newScore ?? '-'}/${x.critic.oldScore ?? '-'}, ${x.critic.confidence ?? '-'})` : '-';
     const sd = x.frame?.['signature.budget_desktop'], sp = x.frame?.['signature.budget_phone'];
-    lines.push(`| ${x.iter} | ${x.date.slice(0, 16)} | ${x.kept ? 'kept' : '**reverted**'} | ${c} | ${x.gatesPass ? 'pass' : 'fail'} | ${x.testsPass === null ? '-' : x.testsPass ? 'pass' : 'fail'} | ${(x.failing || []).length} | ${sd ? `${sd.gpuMs}/${sd.jsMs}` : '-'} | ${sp ? `${sp.gpuMs}/${sp.jsMs}` : '-'} | ${(x.reasons || []).slice(0, 3).join('; ').replace(/\|/g, '/')} |`);
+    lines.push(`| ${x.iter} | ${x.date.slice(0, 16)} | ${x.kept ? 'kept' : '**reverted**'} | ${c} | ${x.gatesPass ? 'pass' : 'fail'} | ${x.testsPass === null ? '-' : x.testsPass ? 'pass' : 'fail'} | ${(x.failing || []).length} | ${sd && sd.gpuMs != null ? `${sd.gpuMs}/${sd.jsMs}` : '-'} | ${sp && sp.gpuMs != null ? `${sp.gpuMs}/${sp.jsMs}` : '-'} | ${(x.reasons || []).slice(0, 3).join('; ').replace(/\|/g, '/')} |`);
   }
   lines.push('');
   const last = it.at(-1);
@@ -65,7 +65,7 @@ export function writeScoreboard() {
     lines.push('');
     lines.push(`## Frame times in ${last.iter} (modelled GPU ms / JS ms / draw calls)`, '');
     lines.push('| gate | gpu ms | js ms | calls |', '|---|---|---|---|');
-    for (const [k, v] of Object.entries(last.frame || {})) lines.push(`| ${k} | ${v.gpuMs} | ${v.jsMs} | ${v.calls} |`);
+    for (const [k, v] of Object.entries(last.frame || {})) lines.push(`| ${k} | ${v.gpuMs ?? 'not measured'} | ${v.jsMs ?? '-'} | ${v.calls ?? '-'} |`);
     lines.push('');
   }
   fs.writeFileSync(path.join(ROOT, 'SCOREBOARD.md'), lines.join('\n'));
