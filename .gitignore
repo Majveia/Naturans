@@ -161,3 +161,7 @@ shots/scratch/
 shots/*/pops/
 tools/harness/selftest-last.txt
 *.mp4.tmp
+# Full-resolution PNG renders stay local; kept iterations are archived as JPEG under shots/<iter>/jpg/.
+shots/**/*.png
+shots/peek/
+.critic/

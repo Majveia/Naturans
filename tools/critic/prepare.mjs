@@ -22,14 +22,16 @@ function collect(dir) {
   const files = [];
   for (const [i, n] of ORDER.entries()) {
     if (only && !only.includes(n)) continue;
-    const f = path.join(dir, `${n}.png`);
-    if (fs.existsSync(f)) files.push({ src: f, name: `${String(i + 1).padStart(2, '0')}-${n}.png` });
+    for (const suf of ['', '-01', '-02', '-03']) {
+      const f = path.join(dir, `${n}${suf}.png`);
+      if (fs.existsSync(f)) files.push({ src: f, name: `${String(i + 1).padStart(2, '0')}-${n}${suf}.png` });
+    }
   }
   if (!only || only.includes('signature')) {
     const c = path.join(dir, 'signature-contact.png');
     if (fs.existsSync(c)) files.push({ src: c, name: 'S-signature-contact-sheet.png' });
     // A few full-size frames from the signature take.
-    for (const k of ['03', '08', '12', '16', '20', '24']) {
+    for (const k of ['02', '05', '08', '11', '14', '16']) {
       const f = path.join(dir, `signature-${k}.png`);
       if (fs.existsSync(f)) files.push({ src: f, name: `S-signature-frame-${k}.png` });
     }
