@@ -1,0 +1,12 @@
+{
+  "_doc": "Iteration gates. GPU ms are MODELLED: measured SwiftShader ms x (calibrated SwiftShader GFLOPS / reference device GFLOPS). Reference devices are deliberately conservative; owner device runs (?bench=1) recalibrate them (DECISIONS.md).",
+  "tiers": {
+    "desktop": { "resolution": [1920, 1080], "deviceGflops": 1000, "targetMs": 16.7, "maxJsMs": 6.0, "maxCalls": 1500, "maxTriangles": 6000000 },
+    "phone":   { "resolution": [1560, 720],  "deviceGflops": 250,  "targetMs": 33.3, "maxJsMs": 7.5, "maxCalls": 400,  "maxTriangles": 1500000 }
+  },
+  "pop":     { "resolution": [640, 360], "step": 0.25, "fps": 60, "tau": 4.0 },
+  "black":   { "voidZeroFracMin": 0.05, "hazeDarkMinFrac": 0.05 },
+  "banding": { "scoreMax": 0.35, "minArea": 0.02 },
+  "ui":      { "maxCoverage": 0.05, "minTouchPx": 44 },
+  "exposure": { "_doc": "dead frame: the brightest 0.1% of pixels stay below minP999 (nothing reads); blown: more than maxClipFrac of the frame clips to 255", "minP999": 40, "maxClipFrac": 0.02 }
+}

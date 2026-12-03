@@ -1,0 +1,988 @@
+{
+ "web-wide": [
+  {
+   "black": {
+    "zeroFrac": 0.9784483506944445,
+    "p05": 0,
+    "nearBlackFrac": 0.0009483506944444445,
+    "darkFrac": 0.9800347222222222,
+    "darkMode": 0,
+    "meanLevel": 1.4994184027777777
+   },
+   "banding": {
+    "area": 1.0850694444444444e-06,
+    "score": 0.0
+   },
+   "clip": {
+    "clipFrac": 0.0,
+    "p999": 192.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "web-wide-01.png",
+   "t": 4
+  },
+  {
+   "black": {
+    "zeroFrac": 0.8353602430555556,
+    "p05": 0,
+    "nearBlackFrac": 0.027473958333333333,
+    "darkFrac": 0.8774403211805556,
+    "darkMode": 0,
+    "meanLevel": 7.221157769097222
+   },
+   "banding": {
+    "area": 0.0,
+    "score": 0.0
+   },
+   "clip": {
+    "clipFrac": 0.0,
+    "p999": 218.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "web-wide-02.png",
+   "t": 12
+  }
+ ],
+ "web-filament": [
+  {
+   "black": {
+    "zeroFrac": 0.6717458767361111,
+    "p05": 0,
+    "nearBlackFrac": 0.06983723958333334,
+    "darkFrac": 0.7730924479166666,
+    "darkMode": 0,
+    "meanLevel": 14.680135633680555
+   },
+   "banding": {
+    "area": 0.0,
+    "score": 0.0
+   },
+   "clip": {
+    "clipFrac": 4.340277777777778e-06,
+    "p999": 242.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "web-filament-01.png",
+   "t": 2
+  },
+  {
+   "black": {
+    "zeroFrac": 0.9102788628472223,
+    "p05": 0,
+    "nearBlackFrac": 0.023919270833333332,
+    "darkFrac": 0.9439724392361111,
+    "darkMode": 0,
+    "meanLevel": 3.2676204427083335
+   },
+   "banding": {
+    "area": 0.0,
+    "score": 0.0
+   },
+   "clip": {
+    "clipFrac": 3.7977430555555556e-05,
+    "p999": 229.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "web-filament-02.png",
+   "t": 8
+  }
+ ],
+ "group": [
+  {
+   "black": {
+    "zeroFrac": 0.9426019965277778,
+    "p05": 0,
+    "nearBlackFrac": 0.018932291666666667,
+    "darkFrac": 0.9684689670138888,
+    "darkMode": 0,
+    "meanLevel": 1.788879123263889
+   },
+   "banding": {
+    "area": 3.7977430555555556e-05,
+    "score": 0.0
+   },
+   "clip": {
+    "clipFrac": 5.642361111111111e-05,
+    "p999": 230.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "group-01.png",
+   "t": 2
+  },
+  {
+   "black": {
+    "zeroFrac": 0.9767903645833333,
+    "p05": 0,
+    "nearBlackFrac": 0.010162760416666666,
+    "darkFrac": 0.9902365451388889,
+    "darkMode": 0,
+    "meanLevel": 0.432490234375
+   },
+   "banding": {
+    "area": 0.000126953125,
+    "score": 0.008547008547008548
+   },
+   "clip": {
+    "clipFrac": 5.4253472222222224e-06,
+    "p999": 102.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "group-02.png",
+   "t": 6
+  }
+ ],
+ "galaxy": [
+  {
+   "black": {
+    "zeroFrac": 0.9707183159722222,
+    "p05": 0,
+    "nearBlackFrac": 0.00863064236111111,
+    "darkFrac": 0.9814930555555555,
+    "darkMode": 0,
+    "meanLevel": 2.134350043402778
+   },
+   "banding": {
+    "area": 1.0850694444444444e-06,
+    "score": 0.0
+   },
+   "clip": {
+    "clipFrac": 7.378472222222222e-05,
+    "p999": 249.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "galaxy-01.png",
+   "t": 3
+  },
+  {
+   "black": {
+    "zeroFrac": 0.344580078125,
+    "p05": 0,
+    "nearBlackFrac": 0.04383897569444444,
+    "darkFrac": 0.4128819444444444,
+    "darkMode": 0,
+    "meanLevel": 73.98299045138889
+   },
+   "banding": {
+    "area": 0.014813368055555555,
+    "score": 0.0008789920890711983
+   },
+   "clip": {
+    "clipFrac": 0.0012369791666666666,
+    "p999": 255.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "galaxy-02.png",
+   "t": 7
+  }
+ ],
+ "disk": [
+  {
+   "black": {
+    "zeroFrac": 0.0,
+    "p05": 90,
+    "nearBlackFrac": 0.0,
+    "darkFrac": 0.0,
+    "darkMode": 0,
+    "meanLevel": 190.62012803819445
+   },
+   "banding": {
+    "area": 0.2751638454861111,
+    "score": 0.0014629856737817983
+   },
+   "clip": {
+    "clipFrac": 0.011073133680555555,
+    "p999": 255.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "disk-01.png",
+   "t": 2
+  },
+  {
+   "black": {
+    "zeroFrac": 0.00046223958333333333,
+    "p05": 32,
+    "nearBlackFrac": 0.001906467013888889,
+    "darkFrac": 0.004479166666666667,
+    "darkMode": 6,
+    "meanLevel": 164.417626953125
+   },
+   "banding": {
+    "area": 0.2760568576388889,
+    "score": 0.0009394137115095868
+   },
+   "clip": {
+    "clipFrac": 0.018023003472222222,
+    "p999": 255.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "disk-02.png",
+   "t": 6
+  }
+ ],
+ "nebula": [
+  {
+   "black": {
+    "zeroFrac": 0.033950737847222225,
+    "p05": 1,
+    "nearBlackFrac": 0.07058485243055555,
+    "darkFrac": 0.1429079861111111,
+    "darkMode": 0,
+    "meanLevel": 89.76935763888889
+   },
+   "banding": {
+    "area": 0.04109592013888889,
+    "score": 0.005254264138987168
+   },
+   "clip": {
+    "clipFrac": 0.0012608506944444444,
+    "p999": 255.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "nebula-01.png",
+   "t": 2
+  },
+  {
+   "black": {
+    "zeroFrac": 0.0,
+    "p05": 28,
+    "nearBlackFrac": 0.0,
+    "darkFrac": 1.0850694444444444e-06,
+    "darkMode": 6,
+    "meanLevel": 111.8151736111111
+   },
+   "banding": {
+    "area": 0.278046875,
+    "score": 0.00012487902344603667
+   },
+   "clip": {
+    "clipFrac": 0.00018880208333333333,
+    "p999": 244.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "nebula-02.png",
+   "t": 6
+  }
+ ],
+ "system": [
+  {
+   "black": {
+    "zeroFrac": 0.8747493489583333,
+    "p05": 0,
+    "nearBlackFrac": 0.05926215277777778,
+    "darkFrac": 0.9500944010416666,
+    "darkMode": 0,
+    "meanLevel": 2.3407291666666667
+   },
+   "banding": {
+    "area": 0.055194227430555555,
+    "score": 0.04930505042561975
+   },
+   "clip": {
+    "clipFrac": 3.0381944444444444e-05,
+    "p999": 214.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "system-01.png",
+   "t": 2
+  },
+  {
+   "black": {
+    "zeroFrac": 0.8488400607638888,
+    "p05": 0,
+    "nearBlackFrac": 0.03309787326388889,
+    "darkFrac": 0.897568359375,
+    "darkMode": 0,
+    "meanLevel": 5.975492621527778
+   },
+   "banding": {
+    "area": 0.08093207465277778,
+    "score": 0.06064059420542454
+   },
+   "clip": {
+    "clipFrac": 0.000205078125,
+    "p999": 246.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "system-02.png",
+   "t": 6
+  }
+ ],
+ "planet-orbit": [
+  {
+   "black": {
+    "zeroFrac": 0.9978385416666666,
+    "p05": 0,
+    "nearBlackFrac": 4.2317708333333335e-05,
+    "darkFrac": 0.9978982204861111,
+    "darkMode": 0,
+    "meanLevel": 0.2724652777777778
+   },
+   "banding": {
+    "area": 0.0,
+    "score": 0.0
+   },
+   "clip": {
+    "clipFrac": 0.0,
+    "p999": 134.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "planet-orbit-01.png",
+   "t": 2
+  },
+  {
+   "black": {
+    "zeroFrac": 0.6981521267361112,
+    "p05": 0,
+    "nearBlackFrac": 0.007979600694444445,
+    "darkFrac": 0.710380859375,
+    "darkMode": 0,
+    "meanLevel": 28.92373046875
+   },
+   "banding": {
+    "area": 0.18298719618055556,
+    "score": 0.006095789280186906
+   },
+   "clip": {
+    "clipFrac": 0.0,
+    "p999": 198.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "planet-orbit-02.png",
+   "t": 6
+  }
+ ],
+ "entry": [
+  {
+   "black": {
+    "zeroFrac": 1.0,
+    "p05": 0,
+    "nearBlackFrac": 0.0,
+    "darkFrac": 1.0,
+    "darkMode": 0,
+    "meanLevel": 0.0
+   },
+   "banding": {
+    "area": 0.0,
+    "score": 0.0
+   },
+   "clip": {
+    "clipFrac": 0.0,
+    "p999": 0.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "entry-01.png",
+   "t": 2
+  },
+  {
+   "black": {
+    "zeroFrac": 1.0,
+    "p05": 0,
+    "nearBlackFrac": 0.0,
+    "darkFrac": 1.0,
+    "darkMode": 0,
+    "meanLevel": 0.0
+   },
+   "banding": {
+    "area": 0.0,
+    "score": 0.0
+   },
+   "clip": {
+    "clipFrac": 0.0,
+    "p999": 0.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "entry-02.png",
+   "t": 5
+  }
+ ],
+ "landscape": [
+  {
+   "black": {
+    "zeroFrac": 0.993271484375,
+    "p05": 0,
+    "nearBlackFrac": 0.0029340277777777776,
+    "darkFrac": 0.9975119357638889,
+    "darkMode": 0,
+    "meanLevel": 0.045912543402777777
+   },
+   "banding": {
+    "area": 0.003468967013888889,
+    "score": 0.0
+   },
+   "clip": {
+    "clipFrac": 0.0,
+    "p999": 13.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "landscape-01.png",
+   "t": 2
+  },
+  {
+   "black": {
+    "zeroFrac": 0.5872688802083333,
+    "p05": 0,
+    "nearBlackFrac": 0.052060546875,
+    "darkFrac": 0.6616004774305555,
+    "darkMode": 0,
+    "meanLevel": 26.147945963541666
+   },
+   "banding": {
+    "area": 0.14647894965277777,
+    "score": 0.0040445942442312675
+   },
+   "clip": {
+    "clipFrac": 0.010895182291666666,
+    "p999": 255.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "landscape-02.png",
+   "t": 5
+  }
+ ],
+ "street": [
+  {
+   "black": {
+    "zeroFrac": 0.5544368489583333,
+    "p05": 0,
+    "nearBlackFrac": 0.04177842881944444,
+    "darkFrac": 0.6121104600694445,
+    "darkMode": 0,
+    "meanLevel": 39.65376519097222
+   },
+   "banding": {
+    "area": 0.12681640625,
+    "score": 0.0018994814928897786
+   },
+   "clip": {
+    "clipFrac": 0.03282877604166667,
+    "p999": 255.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "street-01.png",
+   "t": 2
+  },
+  {
+   "black": {
+    "zeroFrac": 0.5166558159722222,
+    "p05": 0,
+    "nearBlackFrac": 0.046128472222222223,
+    "darkFrac": 0.5813671875,
+    "darkMode": 0,
+    "meanLevel": 42.50577690972222
+   },
+   "banding": {
+    "area": 0.1372092013888889,
+    "score": 0.0022142789358808087
+   },
+   "clip": {
+    "clipFrac": 0.03246853298611111,
+    "p999": 255.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "street-02.png",
+   "t": 8
+  }
+ ],
+ "drive": [
+  {
+   "black": {
+    "zeroFrac": 0.9230457899305555,
+    "p05": 0,
+    "nearBlackFrac": 0.021282552083333333,
+    "darkFrac": 0.9479633246527778,
+    "darkMode": 0,
+    "meanLevel": 3.417998046875
+   },
+   "banding": {
+    "area": 0.014521484375,
+    "score": 0.0
+   },
+   "clip": {
+    "clipFrac": 0.0,
+    "p999": 158.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "drive-01.png",
+   "t": 2
+  },
+  {
+   "black": {
+    "zeroFrac": 0.9091775173611111,
+    "p05": 0,
+    "nearBlackFrac": 0.019854600694444443,
+    "darkFrac": 0.9329698350694444,
+    "darkMode": 0,
+    "meanLevel": 5.186713324652778
+   },
+   "banding": {
+    "area": 0.016939019097222223,
+    "score": 0.0
+   },
+   "clip": {
+    "clipFrac": 0.0,
+    "p999": 179.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "drive-02.png",
+   "t": 6
+  }
+ ],
+ "signature": [
+  {
+   "black": {
+    "zeroFrac": 0.9898470052083334,
+    "p05": 0,
+    "nearBlackFrac": 0.0005164930555555555,
+    "darkFrac": 0.9906944444444444,
+    "darkMode": 0,
+    "meanLevel": 0.5283148871527777
+   },
+   "banding": {
+    "area": 2.170138888888889e-06,
+    "score": 0.0
+   },
+   "clip": {
+    "clipFrac": 0.0,
+    "p999": 117.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "signature-01.png",
+   "t": 2
+  },
+  {
+   "black": {
+    "zeroFrac": 0.8944574652777778,
+    "p05": 0,
+    "nearBlackFrac": 0.01393337673611111,
+    "darkFrac": 0.9165245225694445,
+    "darkMode": 0,
+    "meanLevel": 5.221550564236111
+   },
+   "banding": {
+    "area": 0.0,
+    "score": 0.0
+   },
+   "clip": {
+    "clipFrac": 0.0,
+    "p999": 217.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "signature-02.png",
+   "t": 10
+  },
+  {
+   "black": {
+    "zeroFrac": 0.7586968315972222,
+    "p05": 0,
+    "nearBlackFrac": 0.05265407986111111,
+    "darkFrac": 0.8345638020833334,
+    "darkMode": 0,
+    "meanLevel": 11.092081163194445
+   },
+   "banding": {
+    "area": 0.0,
+    "score": 0.0
+   },
+   "clip": {
+    "clipFrac": 2.2786458333333334e-05,
+    "p999": 243.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "signature-03.png",
+   "t": 20
+  },
+  {
+   "black": {
+    "zeroFrac": 0.9426019965277778,
+    "p05": 0,
+    "nearBlackFrac": 0.019013671875,
+    "darkFrac": 0.9684657118055555,
+    "darkMode": 0,
+    "meanLevel": 1.7890462239583333
+   },
+   "banding": {
+    "area": 3.255208333333333e-05,
+    "score": 0.0
+   },
+   "clip": {
+    "clipFrac": 5.3168402777777775e-05,
+    "p999": 231.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "signature-04.png",
+   "t": 28
+  },
+  {
+   "black": {
+    "zeroFrac": 0.9777430555555555,
+    "p05": 0,
+    "nearBlackFrac": 0.008981119791666667,
+    "darkFrac": 0.9894585503472222,
+    "darkMode": 0,
+    "meanLevel": 0.9956781684027778
+   },
+   "banding": {
+    "area": 1.0850694444444444e-06,
+    "score": 0.0
+   },
+   "clip": {
+    "clipFrac": 6.944444444444444e-05,
+    "p999": 242.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "signature-05.png",
+   "t": 36
+  },
+  {
+   "black": {
+    "zeroFrac": 0.03150607638888889,
+    "p05": 6,
+    "nearBlackFrac": 0.012034505208333334,
+    "darkFrac": 0.051008029513888886,
+    "darkMode": 0,
+    "meanLevel": 157.14029296875
+   },
+   "banding": {
+    "area": 0.07514539930555555,
+    "score": 0.001198486730008375
+   },
+   "clip": {
+    "clipFrac": 0.0037879774305555557,
+    "p999": 255.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "signature-06.png",
+   "t": 44
+  },
+  {
+   "black": {
+    "zeroFrac": 0.00046223958333333333,
+    "p05": 32,
+    "nearBlackFrac": 0.0019129774305555556,
+    "darkFrac": 0.004450954861111111,
+    "darkMode": 6,
+    "meanLevel": 164.41777669270834
+   },
+   "banding": {
+    "area": 0.27617838541666667,
+    "score": 0.0010961552061478984
+   },
+   "clip": {
+    "clipFrac": 0.01802951388888889,
+    "p999": 255.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "signature-07.png",
+   "t": 52
+  },
+  {
+   "black": {
+    "zeroFrac": 0.0,
+    "p05": 28,
+    "nearBlackFrac": 0.0,
+    "darkFrac": 2.170138888888889e-06,
+    "darkMode": 6,
+    "meanLevel": 111.81508029513888
+   },
+   "banding": {
+    "area": 0.2775368923611111,
+    "score": 0.0001915723791725637
+   },
+   "clip": {
+    "clipFrac": 0.0001931423611111111,
+    "p999": 244.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "signature-08.png",
+   "t": 60
+  },
+  {
+   "black": {
+    "zeroFrac": 0.44314561631944444,
+    "p05": 0,
+    "nearBlackFrac": 0.17498589409722223,
+    "darkFrac": 0.70267578125,
+    "darkMode": 0,
+    "meanLevel": 10.982075737847222
+   },
+   "banding": {
+    "area": 0.13842447916666667,
+    "score": 0.014642711566801492
+   },
+   "clip": {
+    "clipFrac": 3.580729166666667e-05,
+    "p999": 225.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "signature-09.png",
+   "t": 66
+  },
+  {
+   "black": {
+    "zeroFrac": 0.8642697482638889,
+    "p05": 0,
+    "nearBlackFrac": 0.03452907986111111,
+    "darkFrac": 0.9146918402777777,
+    "darkMode": 0,
+    "meanLevel": 4.510258246527778
+   },
+   "banding": {
+    "area": 0.075615234375,
+    "score": 0.051846111900354444
+   },
+   "clip": {
+    "clipFrac": 0.00012044270833333334,
+    "p999": 240.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "signature-10.png",
+   "t": 72
+  },
+  {
+   "black": {
+    "zeroFrac": 0.8852039930555555,
+    "p05": 0,
+    "nearBlackFrac": 0.014837239583333333,
+    "darkFrac": 0.9070062934027778,
+    "darkMode": 0,
+    "meanLevel": 9.404888237847222
+   },
+   "banding": {
+    "area": 0.02495334201388889,
+    "score": 0.07709701265382442
+   },
+   "clip": {
+    "clipFrac": 0.0009711371527777778,
+    "p999": 254.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "signature-11.png",
+   "t": 78
+  },
+  {
+   "black": {
+    "zeroFrac": 0.9583181423611111,
+    "p05": 0,
+    "nearBlackFrac": 0.0006098090277777778,
+    "darkFrac": 0.9592404513888889,
+    "darkMode": 0,
+    "meanLevel": 3.6479817708333333
+   },
+   "banding": {
+    "area": 0.022018229166666667,
+    "score": 0.005075891977133846
+   },
+   "clip": {
+    "clipFrac": 0.0,
+    "p999": 154.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "signature-12.png",
+   "t": 86
+  },
+  {
+   "black": {
+    "zeroFrac": 0.0,
+    "p05": 17,
+    "nearBlackFrac": 0.0,
+    "darkFrac": 0.0,
+    "darkMode": 0,
+    "meanLevel": 21.651453993055554
+   },
+   "banding": {
+    "area": 0.07409722222222222,
+    "score": 0.013516283973758201
+   },
+   "clip": {
+    "clipFrac": 0.0,
+    "p999": 33.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "signature-13.png",
+   "t": 92
+  },
+  {
+   "black": {
+    "zeroFrac": 0.9999837239583333,
+    "p05": 0,
+    "nearBlackFrac": 9.765625e-06,
+    "darkFrac": 0.9999978298611111,
+    "darkMode": 0,
+    "meanLevel": 6.8359375e-05
+   },
+   "banding": {
+    "area": 0.0,
+    "score": 0.0
+   },
+   "clip": {
+    "clipFrac": 0.0,
+    "p999": 0.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "signature-14.png",
+   "t": 98
+  },
+  {
+   "black": {
+    "zeroFrac": 0.5703255208333333,
+    "p05": 0,
+    "nearBlackFrac": 0.056794704861111114,
+    "darkFrac": 0.65283203125,
+    "darkMode": 0,
+    "meanLevel": 35.314983723958335
+   },
+   "banding": {
+    "area": 0.13465711805555555,
+    "score": 0.002925060435132957
+   },
+   "clip": {
+    "clipFrac": 0.028880208333333334,
+    "p999": 255.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "signature-15.png",
+   "t": 104
+  },
+  {
+   "black": {
+    "zeroFrac": 0.5166558159722222,
+    "p05": 0,
+    "nearBlackFrac": 0.046158854166666666,
+    "darkFrac": 0.5813661024305555,
+    "darkMode": 0,
+    "meanLevel": 42.506205512152775
+   },
+   "banding": {
+    "area": 0.13712022569444443,
+    "score": 0.0025401598480652055
+   },
+   "clip": {
+    "clipFrac": 0.032451171875,
+    "p999": 255.0
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "file": "signature-16.png",
+   "t": 112
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "naturans",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "An explorable universe in Three.js: cosmic web to town street, one continuous world.",
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "test": "node --test --test-reporter=spec 'test/*.test.mjs'",
+    "shots": "node tools/harness/shots.mjs",
+    "metrics": "python3 tools/harness/metrics.py",
+    "selftest": "node tools/harness/selftest.mjs",
+    "iterate": "node tools/harness/iterate.mjs",
+    "build": "node tools/build.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
