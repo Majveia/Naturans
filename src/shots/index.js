@@ -9,6 +9,7 @@ import { Rig, evalSegment, smootherstep, channel } from '../cinema/rig.js';
 import { convertPoint, norm, cross, dot } from '../world/frames.js';
 import { YEAR, DAY } from '../sim/nbody.js';
 import { NEBULA } from '../galaxy/model.js';
+import { LOOKDEV_SHOTS } from './lookdev.js';
 
 const deg = Math.PI / 180;
 const lerp3 = (a, b, w) => [a[0] + (b[0] - a[0]) * w, a[1] + (b[1] - a[1]) * w, a[2] + (b[2] - a[2]) * w];
@@ -223,6 +224,7 @@ export const SHOTS = {
   landscape: windowOf(98, 104, [100, 103]),
   street: windowOf(104, 114, [106, 112]),
   drive: (U) => drive(U),
+  ...LOOKDEV_SHOTS,
 };
 
 // 12 — chase camera behind the rover on the east road out of town (rover driven by its own physics).

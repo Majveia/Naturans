@@ -19,6 +19,7 @@ export const SETS = {
   signature: ['signature'],
 };
 SETS.all = [...SETS.golden, ...SETS.signature];
+SETS.lookdev = (await import('../../src/shots/lookdev.js')).LOOKDEV_SET;
 
 function args() {
   const a = process.argv.slice(2);
