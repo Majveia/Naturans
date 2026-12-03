@@ -2,9 +2,9 @@
  "iterations": [
   {
    "iter": "000",
-   "base": "000",
-   "round": null,
-   "date": "2026-12-03T17:23:01.184Z",
+   "base": null,
+   "round": 0,
+   "date": "2026-12-03T17:32:30.566Z",
    "kept": true,
    "reasons": [],
    "failing": [
@@ -52,7 +52,12 @@
     "signature.budget_desktop",
     "signature.budget_phone"
    ],
-   "critic": null,
+   "critic": {
+    "winner": "none",
+    "newScore": 14,
+    "oldScore": null,
+    "confidence": 0.85
+   },
    "gatesPass": false,
    "testsPass": true,
    "frame": {

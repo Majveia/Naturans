@@ -6,5 +6,2750 @@
  "new": "shots/000",
  "old": null,
  "images": 31,
- "refs": 0
+ "refs": 0,
+ "verdict": {
+  "sets": {
+   "A": {
+    "overall": 14,
+    "shots": {
+     "01-web-wide-01": {
+      "quality": 2,
+      "defects": [
+       {
+        "id": "D01",
+        "sev": 0
+       },
+       {
+        "id": "D02",
+        "sev": 0
+       },
+       {
+        "id": "D03",
+        "sev": 0
+       },
+       {
+        "id": "D04",
+        "sev": 1,
+        "where": "filament ball, centre",
+        "note": "every point has the same brightness; nodes barely brighter than filaments, no depth dimming or volumetric glow"
+       },
+       {
+        "id": "D05",
+        "sev": 1,
+        "where": "ball interior (x~570-720, y~280-440)",
+        "note": "sub-pixel single-pixel points sparkle; likely to shimmer at this size"
+       },
+       {
+        "id": "D06",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "a ~150 px ball on black with no background galaxies, no depth falloff and nothing to compare it to; reads as a dandelion head or a neuron, not a 100-Mpc structure"
+       },
+       {
+        "id": "D07",
+        "sev": 2,
+        "where": "everything outside the ball (~97% of frame)",
+        "note": "dead black; nothing else exists in this universe"
+       },
+       {
+        "id": "D08",
+        "sev": 0
+       },
+       {
+        "id": "D09",
+        "sev": 0
+       },
+       {
+        "id": "D10",
+        "sev": 0
+       },
+       {
+        "id": "D11",
+        "sev": 1,
+        "where": "ball interior",
+        "note": "grainy speckle instead of a continuous glow along the filaments"
+       },
+       {
+        "id": "D12",
+        "sev": 1,
+        "where": "ball perimeter",
+        "note": "the web stops at a hard spherical clip of the data volume"
+       },
+       {
+        "id": "D13",
+        "sev": 2,
+        "where": "ball perimeter vs surrounding void",
+        "note": "the cosmic web is shown as a finite sphere floating in empty space; real large-scale structure has no outside"
+       },
+       {
+        "id": "D14",
+        "sev": 2,
+        "where": "subject",
+        "note": "generic white particle ball; looks like a point-cloud plot or a stock neuron render"
+       },
+       {
+        "id": "D15",
+        "sev": 3,
+        "where": "frame",
+        "note": "tiny subject dead centre, ~2% of the frame area, with no foreground or background layers"
+       },
+       {
+        "id": "D16",
+        "sev": 2,
+        "where": "whole image",
+        "note": "pure greyscale; no palette (no warm nodes against cool filaments)"
+       }
+      ]
+     },
+     "01-web-wide-02": {
+      "quality": 3,
+      "defects": [
+       {
+        "id": "D01",
+        "sev": 0
+       },
+       {
+        "id": "D02",
+        "sev": 0
+       },
+       {
+        "id": "D03",
+        "sev": 0
+       },
+       {
+        "id": "D04",
+        "sev": 1,
+        "where": "ball",
+        "note": "uniform point brightness and no depth shading; junction nodes do not glow hotter than filaments"
+       },
+       {
+        "id": "D05",
+        "sev": 1,
+        "where": "filament points throughout the ball",
+        "note": "hard 1-2 px dots that will sparkle in motion"
+       },
+       {
+        "id": "D06",
+        "sev": 2,
+        "where": "whole ball",
+        "note": "points on the near and far sides have the same size and brightness; no haze, no parallax, no galaxies for scale"
+       },
+       {
+        "id": "D07",
+        "sev": 1,
+        "where": "left and right thirds",
+        "note": "empty black on both sides of a single object"
+       },
+       {
+        "id": "D08",
+        "sev": 0
+       },
+       {
+        "id": "D09",
+        "sev": 0
+       },
+       {
+        "id": "D10",
+        "sev": 1,
+        "where": "densest filament, lower centre (x~640-690, y~520-600)",
+        "note": "points saturate to flat white and the filament loses its internal structure"
+       },
+       {
+        "id": "D11",
+        "sev": 2,
+        "where": "entire ball",
+        "note": "salt-and-pepper point speckle; no smooth gas between the points"
+       },
+       {
+        "id": "D12",
+        "sev": 1,
+        "where": "ball silhouette (x~400 and x~900)",
+        "note": "data volume visibly clipped to a sphere"
+       },
+       {
+        "id": "D13",
+        "sev": 2,
+        "where": "silhouette vs void",
+        "note": "cosmic web shown as a finite ball in empty space"
+       },
+       {
+        "id": "D14",
+        "sev": 2,
+        "where": "subject",
+        "note": "looks like a scientific point-cloud visualisation, not a documentary image"
+       },
+       {
+        "id": "D15",
+        "sev": 2,
+        "where": "frame",
+        "note": "ball dead centre with matching empty sides; nothing leads the eye into depth"
+       },
+       {
+        "id": "D16",
+        "sev": 2,
+        "where": "whole image",
+        "note": "white on black only"
+       }
+      ]
+     },
+     "02-web-filament-01": {
+      "quality": 2,
+      "defects": [
+       {
+        "id": "D01",
+        "sev": 0
+       },
+       {
+        "id": "D02",
+        "sev": 0
+       },
+       {
+        "id": "D03",
+        "sev": 0
+       },
+       {
+        "id": "D04",
+        "sev": 1,
+        "where": "filaments",
+        "note": "denser regions do not glow brighter; filaments are just more dots at the same brightness"
+       },
+       {
+        "id": "D05",
+        "sev": 1,
+        "where": "all points",
+        "note": "nearly identical 1-2 px dots that will shimmer when the camera moves"
+       },
+       {
+        "id": "D06",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "dot size and brightness do not change with depth and there is no fog or dimming; the volume reads as a flat 2D noise layer with no sense of megaparsec scale"
+       },
+       {
+        "id": "D07",
+        "sev": 1,
+        "where": "whole frame",
+        "note": "sterile; no individual galaxies can be picked out inside the filaments"
+       },
+       {
+        "id": "D08",
+        "sev": 0
+       },
+       {
+        "id": "D09",
+        "sev": 0
+       },
+       {
+        "id": "D10",
+        "sev": 0
+       },
+       {
+        "id": "D11",
+        "sev": 3,
+        "where": "entire background, e.g. lower-left and centre",
+        "note": "an even sprinkle of white points like TV static; the filaments barely stand out from the background speckle"
+       },
+       {
+        "id": "D12",
+        "sev": 0
+       },
+       {
+        "id": "D13",
+        "sev": 1,
+        "where": "voids, e.g. centre (x~500-800, y~380-560)",
+        "note": "voids hold almost as many points as the edges of the filaments; cosmic voids should be strongly underdense"
+       },
+       {
+        "id": "D14",
+        "sev": 2,
+        "where": "whole frame",
+        "note": "generic particle starfield or screensaver"
+       },
+       {
+        "id": "D15",
+        "sev": 2,
+        "where": "frame",
+        "note": "texture fills the frame with no focal point; the brightest junction (x~930, y~480) is not framed"
+       },
+       {
+        "id": "D16",
+        "sev": 2,
+        "where": "whole image",
+        "note": "white on black only"
+       }
+      ]
+     },
+     "02-web-filament-02": {
+      "quality": 2,
+      "defects": [
+       {
+        "id": "D01",
+        "sev": 0
+       },
+       {
+        "id": "D02",
+        "sev": 0
+       },
+       {
+        "id": "D03",
+        "sev": 0
+       },
+       {
+        "id": "D04",
+        "sev": 1,
+        "where": "near points",
+        "note": "flat, evenly bright discs with no glow falloff"
+       },
+       {
+        "id": "D05",
+        "sev": 2,
+        "where": "central cluster (x~560-630, y~290-320)",
+        "note": "near points are hard-edged flat discs with no point-spread glow; far points are single pixels"
+       },
+       {
+        "id": "D06",
+        "sev": 2,
+        "where": "whole frame",
+        "note": "the only depth cue is dot size; no haze or brightness falloff, so it still reads as a flat starfield"
+       },
+       {
+        "id": "D07",
+        "sev": 2,
+        "where": "whole frame",
+        "note": "mostly black with faint dotted streaks; nothing to look at"
+       },
+       {
+        "id": "D08",
+        "sev": 0
+       },
+       {
+        "id": "D09",
+        "sev": 0
+       },
+       {
+        "id": "D10",
+        "sev": 0
+       },
+       {
+        "id": "D11",
+        "sev": 2,
+        "where": "whole frame",
+        "note": "an even scatter of white specks that reads as noise"
+       },
+       {
+        "id": "D12",
+        "sev": 0
+       },
+       {
+        "id": "D13",
+        "sev": 0
+       },
+       {
+        "id": "D14",
+        "sev": 2,
+        "where": "whole frame",
+        "note": "generic starfield"
+       },
+       {
+        "id": "D15",
+        "sev": 2,
+        "where": "centre",
+        "note": "a small, weak central clump is the only focal point"
+       },
+       {
+        "id": "D16",
+        "sev": 2,
+        "where": "whole image",
+        "note": "white on black only"
+       }
+      ]
+     },
+     "03-group-01": {
+      "quality": 2,
+      "defects": [
+       {
+        "id": "D01",
+        "sev": 0
+       },
+       {
+        "id": "D02",
+        "sev": 0
+       },
+       {
+        "id": "D03",
+        "sev": 0
+       },
+       {
+        "id": "D04",
+        "sev": 1,
+        "where": "galaxy discs top-left (x~420-570, y~100-190)",
+        "note": "galaxies in the group are glowing balls with no structure or shading"
+       },
+       {
+        "id": "D05",
+        "sev": 1,
+        "where": "small points throughout",
+        "note": "hard-edged dots"
+       },
+       {
+        "id": "D06",
+        "sev": 3,
+        "where": "group members, upper-left",
+        "note": "the galaxies look the same as foreground stars: no spiral or elliptical shape and no visible size"
+       },
+       {
+        "id": "D07",
+        "sev": 2,
+        "where": "lower half and right side",
+        "note": "sparse, sterile field"
+       },
+       {
+        "id": "D08",
+        "sev": 0
+       },
+       {
+        "id": "D09",
+        "sev": 0
+       },
+       {
+        "id": "D10",
+        "sev": 1,
+        "where": "largest discs (x~433,y~110; x~541,y~163)",
+        "note": "flat white cores"
+       },
+       {
+        "id": "D11",
+        "sev": 1,
+        "where": "faint filament dust in background",
+        "note": "speckle just above the noise floor"
+       },
+       {
+        "id": "D12",
+        "sev": 1,
+        "where": "blurred discs at x~433,y~110 and x~541,y~163",
+        "note": "some blobs are out of focus while similar-sized neighbours are sharp; they read as bokeh sprites"
+       },
+       {
+        "id": "D13",
+        "sev": 1,
+        "where": "blurred discs",
+        "note": "shallow depth of field at intergalactic distances is implausible"
+       },
+       {
+        "id": "D14",
+        "sev": 2,
+        "where": "whole frame",
+        "note": "generic dots on black"
+       },
+       {
+        "id": "D15",
+        "sev": 2,
+        "where": "frame",
+        "note": "the cluster is pushed against the top edge (the disc at x~427,y~15 is cut off) and the lower half is empty"
+       },
+       {
+        "id": "D16",
+        "sev": 2,
+        "where": "whole image",
+        "note": "white only; galaxies and stars have the same colour"
+       }
+      ]
+     },
+     "03-group-02": {
+      "quality": 1,
+      "defects": [
+       {
+        "id": "D01",
+        "sev": 0
+       },
+       {
+        "id": "D02",
+        "sev": 0
+       },
+       {
+        "id": "D03",
+        "sev": 0
+       },
+       {
+        "id": "D04",
+        "sev": 1,
+        "where": "central ellipse (x~640,y~360)",
+        "note": "no features or shading"
+       },
+       {
+        "id": "D05",
+        "sev": 1,
+        "where": "small discs (x~118,y~65; x~581,y~633)",
+        "note": "hard-edged discs"
+       },
+       {
+        "id": "D06",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "the 'galaxy' is a ~15 px white ellipse; there is no scale reference anywhere"
+       },
+       {
+        "id": "D07",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "~99% black with four objects"
+       },
+       {
+        "id": "D08",
+        "sev": 0
+       },
+       {
+        "id": "D09",
+        "sev": 0
+       },
+       {
+        "id": "D10",
+        "sev": 2,
+        "where": "central ellipse",
+        "note": "flat clipped white blob with no internal detail"
+       },
+       {
+        "id": "D11",
+        "sev": 1,
+        "where": "faint background dust",
+        "note": "speckle just above the noise floor"
+       },
+       {
+        "id": "D12",
+        "sev": 1,
+        "where": "fuzzy disc at x~488,y~208",
+        "note": "soft blurred sprite with a halo, unlike the sharp objects near it"
+       },
+       {
+        "id": "D13",
+        "sev": 1,
+        "where": "fuzzy disc",
+        "note": "lens defocus at intergalactic distances"
+       },
+       {
+        "id": "D14",
+        "sev": 2,
+        "where": "whole frame",
+        "note": "generic"
+       },
+       {
+        "id": "D15",
+        "sev": 3,
+        "where": "frame",
+        "note": "no subject; tiny elements scattered with no hierarchy"
+       },
+       {
+        "id": "D16",
+        "sev": 2,
+        "where": "whole image",
+        "note": "white on black only"
+       }
+      ]
+     },
+     "04-galaxy-01": {
+      "quality": 2,
+      "defects": [
+       {
+        "id": "D01",
+        "sev": 0
+       },
+       {
+        "id": "D02",
+        "sev": 0
+       },
+       {
+        "id": "D03",
+        "sev": 0
+       },
+       {
+        "id": "D04",
+        "sev": 1,
+        "where": "galaxy disc",
+        "note": "no dust lanes or absorption; it glows evenly"
+       },
+       {
+        "id": "D05",
+        "sev": 0
+       },
+       {
+        "id": "D06",
+        "sev": 2,
+        "where": "galaxy and surroundings",
+        "note": "a small galaxy on black with no neighbours or foreground stars; its size cannot be read"
+       },
+       {
+        "id": "D07",
+        "sev": 2,
+        "where": "frame outside the galaxy",
+        "note": "~95% empty black"
+       },
+       {
+        "id": "D08",
+        "sev": 0
+       },
+       {
+        "id": "D09",
+        "sev": 0
+       },
+       {
+        "id": "D10",
+        "sev": 2,
+        "where": "core and inner arm (x~610-670, y~335-385)",
+        "note": "blown to flat white"
+       },
+       {
+        "id": "D11",
+        "sev": 1,
+        "where": "tan halo around the disc",
+        "note": "grainy speckle"
+       },
+       {
+        "id": "D12",
+        "sev": 0
+       },
+       {
+        "id": "D13",
+        "sev": 0
+       },
+       {
+        "id": "D14",
+        "sev": 3,
+        "where": "galaxy",
+        "note": "a perfectly symmetric two-arm swirl like a logo or lollipop; no HII knots, spurs or dust lanes"
+       },
+       {
+        "id": "D15",
+        "sev": 3,
+        "where": "frame",
+        "note": "subject ~11% of the frame width, dead centre, nothing else"
+       },
+       {
+        "id": "D16",
+        "sev": 1,
+        "where": "galaxy",
+        "note": "beige and white only; no contrast between blue arms and a yellow bulge"
+       }
+      ]
+     },
+     "04-galaxy-02": {
+      "quality": 3,
+      "defects": [
+       {
+        "id": "D01",
+        "sev": 0
+       },
+       {
+        "id": "D02",
+        "sev": 0
+       },
+       {
+        "id": "D03",
+        "sev": 0
+       },
+       {
+        "id": "D04",
+        "sev": 2,
+        "where": "disc",
+        "note": "additive particles only: no dust lanes, no absorption or self-occlusion, nothing shows the disc's thickness"
+       },
+       {
+        "id": "D05",
+        "sev": 1,
+        "where": "outer arm, left (x~250-350, y~350-600)",
+        "note": "single-pixel red and blue sparkles that will flicker"
+       },
+       {
+        "id": "D06",
+        "sev": 2,
+        "where": "particles and background bokeh",
+        "note": "visible grains plus bokeh make it read as a pile of sand, not a 100,000-ly disc"
+       },
+       {
+        "id": "D07",
+        "sev": 0
+       },
+       {
+        "id": "D08",
+        "sev": 0
+       },
+       {
+        "id": "D09",
+        "sev": 0
+       },
+       {
+        "id": "D10",
+        "sev": 2,
+        "where": "core and inner ring (x~450-850, y~250-470)",
+        "note": "flat white; the bulge's structure is lost"
+       },
+       {
+        "id": "D11",
+        "sev": 2,
+        "where": "entire disc",
+        "note": "sand or glitter grain; no smooth diffuse starlight"
+       },
+       {
+        "id": "D12",
+        "sev": 1,
+        "where": "top corners (x~30,y~320; x~1150,y~60)",
+        "note": "soft tan bokeh blobs read as sprite artefacts"
+       },
+       {
+        "id": "D13",
+        "sev": 1,
+        "where": "background bokeh",
+        "note": "shallow depth of field on a galaxy-sized object"
+       },
+       {
+        "id": "D14",
+        "sev": 2,
+        "where": "galaxy",
+        "note": "looks like a stock particle-galaxy generator"
+       },
+       {
+        "id": "D15",
+        "sev": 1,
+        "where": "bottom edge",
+        "note": "disc cut off at the bottom with the core dead centre; static"
+       },
+       {
+        "id": "D16",
+        "sev": 2,
+        "where": "inter-arm region",
+        "note": "muddy khaki and beige; no blue arms, pink HII regions or yellow bulge"
+       }
+      ]
+     },
+     "05-disk-01": {
+      "quality": 1,
+      "defects": [
+       {
+        "id": "D01",
+        "sev": 0
+       },
+       {
+        "id": "D02",
+        "sev": 0
+       },
+       {
+        "id": "D03",
+        "sev": 0
+       },
+       {
+        "id": "D04",
+        "sev": 1,
+        "where": "whole frame",
+        "note": "no directional light; an even glow"
+       },
+       {
+        "id": "D05",
+        "sev": 0
+       },
+       {
+        "id": "D06",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "reads as a macro photo of sugar or salt crystals; no galactic scale"
+       },
+       {
+        "id": "D07",
+        "sev": 1,
+        "where": "whole frame",
+        "note": "nothing identifiable (clusters, nebulae, dust lanes)"
+       },
+       {
+        "id": "D08",
+        "sev": 0
+       },
+       {
+        "id": "D09",
+        "sev": 2,
+        "where": "lower half",
+        "note": "no true black anywhere; a beige-grey veil flattens the contrast"
+       },
+       {
+        "id": "D10",
+        "sev": 3,
+        "where": "top 40% (y 0-300)",
+        "note": "large blown white ellipse with no detail"
+       },
+       {
+        "id": "D11",
+        "sev": 1,
+        "where": "lower edge of the bright band (y~250-320)",
+        "note": "glittery speckle"
+       },
+       {
+        "id": "D12",
+        "sev": 1,
+        "where": "lower half",
+        "note": "overlapping bokeh discs merge into blotchy mush"
+       },
+       {
+        "id": "D13",
+        "sev": 2,
+        "where": "lower half",
+        "note": "extremely shallow depth of field at galactic distances"
+       },
+       {
+        "id": "D14",
+        "sev": 2,
+        "where": "whole frame",
+        "note": "looks like a stock bokeh/glitter photo"
+       },
+       {
+        "id": "D15",
+        "sev": 3,
+        "where": "frame",
+        "note": "nothing in focus, no subject"
+       },
+       {
+        "id": "D16",
+        "sev": 2,
+        "where": "whole frame",
+        "note": "muddy beige-brown and grey"
+       }
+      ]
+     },
+     "05-disk-02": {
+      "quality": 1,
+      "defects": [
+       {
+        "id": "D01",
+        "sev": 0
+       },
+       {
+        "id": "D02",
+        "sev": 0
+       },
+       {
+        "id": "D03",
+        "sev": 0
+       },
+       {
+        "id": "D04",
+        "sev": 1,
+        "where": "whole frame",
+        "note": "no light direction; everything is out-of-focus glow"
+       },
+       {
+        "id": "D05",
+        "sev": 0
+       },
+       {
+        "id": "D06",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "reads as out-of-focus city lights; no galactic scale"
+       },
+       {
+        "id": "D07",
+        "sev": 1,
+        "where": "whole frame",
+        "note": "nothing identifiable"
+       },
+       {
+        "id": "D08",
+        "sev": 0
+       },
+       {
+        "id": "D09",
+        "sev": 1,
+        "where": "middle band (y~180-320)",
+        "note": "beige haze veil"
+       },
+       {
+        "id": "D10",
+        "sev": 2,
+        "where": "disc band at top (y~60-130)",
+        "note": "clipped white streak"
+       },
+       {
+        "id": "D11",
+        "sev": 1,
+        "where": "lower half",
+        "note": "fine speckle over the blur"
+       },
+       {
+        "id": "D12",
+        "sev": 3,
+        "where": "pink disc (x~713-985, y~300-578)",
+        "note": "bokeh sprite visibly clipped by its square quad: straight left, top and bottom edges"
+       },
+       {
+        "id": "D13",
+        "sev": 2,
+        "where": "lower two-thirds",
+        "note": "lens bokeh at galactic distances"
+       },
+       {
+        "id": "D14",
+        "sev": 2,
+        "where": "whole frame",
+        "note": "looks like a stock bokeh-lights photo"
+       },
+       {
+        "id": "D15",
+        "sev": 3,
+        "where": "frame",
+        "note": "all out of focus; no subject"
+       },
+       {
+        "id": "D16",
+        "sev": 1,
+        "where": "bokeh blobs",
+        "note": "a random mix of pink, blue and beige with no intended palette"
+       }
+      ]
+     },
+     "06-nebula-01": {
+      "quality": 4,
+      "defects": [
+       {
+        "id": "D01",
+        "sev": 0
+       },
+       {
+        "id": "D02",
+        "sev": 0
+       },
+       {
+        "id": "D03",
+        "sev": 0
+       },
+       {
+        "id": "D04",
+        "sev": 1,
+        "where": "dark spokes in the shell (x~520-760, y~230-440)",
+        "note": "the spokes are flat smears, not pillars lit and shadowed by the central star"
+       },
+       {
+        "id": "D05",
+        "sev": 1,
+        "where": "star points across the frame",
+        "note": "crisp 1-2 px points that will sparkle"
+       },
+       {
+        "id": "D06",
+        "sev": 1,
+        "where": "star field",
+        "note": "stars all have the same size and density, so they give no sense of depth"
+       },
+       {
+        "id": "D07",
+        "sev": 0
+       },
+       {
+        "id": "D08",
+        "sev": 0
+       },
+       {
+        "id": "D09",
+        "sev": 1,
+        "where": "left half between bokeh blobs (x~0-450, y~280-480)",
+        "note": "blue-grey haze lifts the blacks"
+       },
+       {
+        "id": "D10",
+        "sev": 1,
+        "where": "galactic band core (y~190-230)",
+        "note": "nearly clipped white along the band"
+       },
+       {
+        "id": "D11",
+        "sev": 2,
+        "where": "entire frame",
+        "note": "dense, evenly scattered crisp white star points read as salt noise over the soft layers"
+       },
+       {
+        "id": "D12",
+        "sev": 2,
+        "where": "ring around the pink shell (r~170 px around x~640,y~360)",
+        "note": "a dark circular halo hides the band and background like a sprite occlusion halo; dark spikes push into the band at the top"
+       },
+       {
+        "id": "D13",
+        "sev": 2,
+        "where": "band vs foreground stars",
+        "note": "the band and blobs are out of focus while stars at every depth are pin-sharp; star density does not rise toward the galactic plane"
+       },
+       {
+        "id": "D14",
+        "sev": 2,
+        "where": "pink shell",
+        "note": "a pink pom-pom with radial zoom streaks reads as a generic sci-fi burst"
+       },
+       {
+        "id": "D15",
+        "sev": 1,
+        "where": "frame",
+        "note": "bullseye centring; strong but static"
+       },
+       {
+        "id": "D16",
+        "sev": 1,
+        "where": "whole frame",
+        "note": "pastel candy pink and baby blue, slightly washed out"
+       }
+      ]
+     },
+     "06-nebula-02": {
+      "quality": 3,
+      "defects": [
+       {
+        "id": "D01",
+        "sev": 0
+       },
+       {
+        "id": "D02",
+        "sev": 0
+       },
+       {
+        "id": "D03",
+        "sev": 0
+       },
+       {
+        "id": "D04",
+        "sev": 2,
+        "where": "central dark globule (x~630-700, y~280-340)",
+        "note": "flat black blob with no bright ionisation rim, although hot stars sit ~30 px away (x~625,y~345)"
+       },
+       {
+        "id": "D05",
+        "sev": 1,
+        "where": "star points",
+        "note": "crisp points that will shimmer"
+       },
+       {
+        "id": "D06",
+        "sev": 2,
+        "where": "gas everywhere",
+        "note": "only low-frequency blur, with no fine filaments, pillars or ionisation fronts; reads as a few metres of pink fog, not light-years"
+       },
+       {
+        "id": "D07",
+        "sev": 0
+       },
+       {
+        "id": "D08",
+        "sev": 0
+       },
+       {
+        "id": "D09",
+        "sev": 0
+       },
+       {
+        "id": "D10",
+        "sev": 0
+       },
+       {
+        "id": "D11",
+        "sev": 1,
+        "where": "whole frame",
+        "note": "an even star sprinkle over the gas reads as speckle"
+       },
+       {
+        "id": "D12",
+        "sev": 2,
+        "where": "radial streaks across the frame; dotted horizontal streak at right (x~900-1280, y~265)",
+        "note": "looks like a radial-blur filter; a stray line of dots cuts across the nebula"
+       },
+       {
+        "id": "D13",
+        "sev": 1,
+        "where": "radial structure",
+        "note": "every streak converges exactly on the frame centre, so it reads as camera motion blur rather than nebula structure"
+       },
+       {
+        "id": "D14",
+        "sev": 2,
+        "where": "whole frame",
+        "note": "the warp-speed tunnel cliche"
+       },
+       {
+        "id": "D15",
+        "sev": 1,
+        "where": "centre",
+        "note": "the focal point is an ugly dark lump"
+       },
+       {
+        "id": "D16",
+        "sev": 2,
+        "where": "whole frame",
+        "note": "one dusty salmon hue everywhere; no split between H-alpha crimson and OIII teal; reads as a colour cast"
+       }
+      ]
+     },
+     "07-system-01": {
+      "quality": 2,
+      "defects": [
+       {
+        "id": "D01",
+        "sev": 0
+       },
+       {
+        "id": "D02",
+        "sev": 0
+       },
+       {
+        "id": "D03",
+        "sev": 0
+       },
+       {
+        "id": "D04",
+        "sev": 2,
+        "where": "star (x~640,y~357)",
+        "note": "a plain Gaussian sprite; no limb, corona structure or surface"
+       },
+       {
+        "id": "D05",
+        "sev": 0
+       },
+       {
+        "id": "D06",
+        "sev": 2,
+        "where": "whole frame",
+        "note": "nothing shows its size; it could be a street lamp"
+       },
+       {
+        "id": "D07",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "a 'system' shot with no planets, orbits, disc or zodiacal light"
+       },
+       {
+        "id": "D08",
+        "sev": 0
+       },
+       {
+        "id": "D09",
+        "sev": 0
+       },
+       {
+        "id": "D10",
+        "sev": 2,
+        "where": "star core (~40 px)",
+        "note": "flat white"
+       },
+       {
+        "id": "D11",
+        "sev": 0
+       },
+       {
+        "id": "D12",
+        "sev": 0
+       },
+       {
+        "id": "D13",
+        "sev": 0
+       },
+       {
+        "id": "D14",
+        "sev": 2,
+        "where": "star",
+        "note": "default glow billboard"
+       },
+       {
+        "id": "D15",
+        "sev": 2,
+        "where": "frame",
+        "note": "dead-centre bullseye and nothing else"
+       },
+       {
+        "id": "D16",
+        "sev": 1,
+        "where": "star",
+        "note": "pure white with no colour temperature, while the background stars are tinted"
+       }
+      ]
+     },
+     "07-system-02": {
+      "quality": 1,
+      "defects": [
+       {
+        "id": "D01",
+        "sev": 0
+       },
+       {
+        "id": "D02",
+        "sev": 0
+       },
+       {
+        "id": "D03",
+        "sev": 0
+       },
+       {
+        "id": "D04",
+        "sev": 3,
+        "where": "star (x~735,y~390)",
+        "note": "a plain Gaussian blob: no photosphere, limb darkening, granulation, prominences or corona"
+       },
+       {
+        "id": "D05",
+        "sev": 0
+       },
+       {
+        "id": "D06",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "no reference at all; it could be a torch in fog"
+       },
+       {
+        "id": "D07",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "one blob and a handful of barely visible stars"
+       },
+       {
+        "id": "D08",
+        "sev": 0
+       },
+       {
+        "id": "D09",
+        "sev": 0
+       },
+       {
+        "id": "D10",
+        "sev": 3,
+        "where": "core (~100 px)",
+        "note": "large flat white disc with no detail"
+       },
+       {
+        "id": "D11",
+        "sev": 0
+       },
+       {
+        "id": "D12",
+        "sev": 0
+       },
+       {
+        "id": "D13",
+        "sev": 0
+       },
+       {
+        "id": "D14",
+        "sev": 3,
+        "where": "star",
+        "note": "a default engine sun billboard"
+       },
+       {
+        "id": "D15",
+        "sev": 2,
+        "where": "frame",
+        "note": "one blob right of centre and nothing else"
+       },
+       {
+        "id": "D16",
+        "sev": 1,
+        "where": "star",
+        "note": "pure white, no colour temperature"
+       }
+      ]
+     },
+     "08-planet-orbit-01": {
+      "quality": 1,
+      "defects": [
+       {
+        "id": "D01",
+        "sev": 0
+       },
+       {
+        "id": "D02",
+        "sev": 0
+       },
+       {
+        "id": "D03",
+        "sev": 0
+       },
+       {
+        "id": "D04",
+        "sev": 1,
+        "where": "planet (x~617-670, y~355-407)",
+        "note": "no surface detail; flat blue"
+       },
+       {
+        "id": "D05",
+        "sev": 0
+       },
+       {
+        "id": "D06",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "a ~50 px planet with no sun, moons, rings or stars visible"
+       },
+       {
+        "id": "D07",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "~99% pure black"
+       },
+       {
+        "id": "D08",
+        "sev": 0
+       },
+       {
+        "id": "D09",
+        "sev": 0
+       },
+       {
+        "id": "D10",
+        "sev": 0
+       },
+       {
+        "id": "D11",
+        "sev": 0
+       },
+       {
+        "id": "D12",
+        "sev": 2,
+        "where": "terminator, upper-left of the planet",
+        "note": "an almost straight diagonal cut with a brown-olive fringe; the outline looks notched rather than round"
+       },
+       {
+        "id": "D13",
+        "sev": 1,
+        "where": "sky",
+        "note": "the starfield disappears completely even though the planet is dim; exposure does not match 07-system-01"
+       },
+       {
+        "id": "D14",
+        "sev": 2,
+        "where": "planet",
+        "note": "default blue sphere"
+       },
+       {
+        "id": "D15",
+        "sev": 3,
+        "where": "frame",
+        "note": "tiny subject dead centre"
+       },
+       {
+        "id": "D16",
+        "sev": 1,
+        "where": "terminator fringe",
+        "note": "the olive-brown fringe reads as a colour error"
+       }
+      ]
+     },
+     "08-planet-orbit-02": {
+      "quality": 2,
+      "defects": [
+       {
+        "id": "D01",
+        "sev": 0
+       },
+       {
+        "id": "D02",
+        "sev": 0
+       },
+       {
+        "id": "D03",
+        "sev": 0
+       },
+       {
+        "id": "D04",
+        "sev": 3,
+        "where": "planet disc",
+        "note": "a smooth airbrushed gradient: no clouds, continents, oceans or specular glint"
+       },
+       {
+        "id": "D05",
+        "sev": 0
+       },
+       {
+        "id": "D06",
+        "sev": 3,
+        "where": "planet",
+        "note": "no surface features or moons; it could be a billiard ball"
+       },
+       {
+        "id": "D07",
+        "sev": 3,
+        "where": "planet and sky",
+        "note": "a barren, featureless sphere under a starless sky"
+       },
+       {
+        "id": "D08",
+        "sev": 0
+       },
+       {
+        "id": "D09",
+        "sev": 0
+       },
+       {
+        "id": "D10",
+        "sev": 0
+       },
+       {
+        "id": "D11",
+        "sev": 0
+       },
+       {
+        "id": "D12",
+        "sev": 2,
+        "where": "upper limb (x~130-990, y~370-480) and kink at x~985,y~410",
+        "note": "the upper limb dissolves into a wide, blurry olive smear while the right limb is razor-sharp; there is a visible kink where the two edges meet"
+       },
+       {
+        "id": "D13",
+        "sev": 1,
+        "where": "upper limb",
+        "note": "the atmosphere is drawn ~8% of the radius thick and glows on the unlit side"
+       },
+       {
+        "id": "D14",
+        "sev": 2,
+        "where": "planet",
+        "note": "default gradient sphere"
+       },
+       {
+        "id": "D15",
+        "sev": 1,
+        "where": "right edge",
+        "note": "the limb almost touches the right edge of the frame; top half empty"
+       },
+       {
+        "id": "D16",
+        "sev": 2,
+        "where": "planet",
+        "note": "dull, desaturated steel blue with a muddy olive band"
+       }
+      ]
+     },
+     "09-entry-01": {
+      "quality": 0,
+      "defects": [
+       {
+        "id": "D01",
+        "sev": 0
+       },
+       {
+        "id": "D02",
+        "sev": 0
+       },
+       {
+        "id": "D03",
+        "sev": 2,
+        "where": "sequence (after 08-planet-orbit-02)",
+        "note": "the planet and all detail vanish from one shot to the next"
+       },
+       {
+        "id": "D04",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "nothing is lit: no plasma, airglow or surface"
+       },
+       {
+        "id": "D05",
+        "sev": 0
+       },
+       {
+        "id": "D06",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "no content"
+       },
+       {
+        "id": "D07",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "empty"
+       },
+       {
+        "id": "D08",
+        "sev": 0
+       },
+       {
+        "id": "D09",
+        "sev": 0
+       },
+       {
+        "id": "D10",
+        "sev": 0
+       },
+       {
+        "id": "D11",
+        "sev": 0
+       },
+       {
+        "id": "D12",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "the frame is entirely black: render failure"
+       },
+       {
+        "id": "D13",
+        "sev": 0
+       },
+       {
+        "id": "D14",
+        "sev": 0
+       },
+       {
+        "id": "D15",
+        "sev": 3,
+        "where": "frame",
+        "note": "no subject"
+       },
+       {
+        "id": "D16",
+        "sev": 0
+       }
+      ]
+     },
+     "09-entry-02": {
+      "quality": 0,
+      "defects": [
+       {
+        "id": "D01",
+        "sev": 0
+       },
+       {
+        "id": "D02",
+        "sev": 0
+       },
+       {
+        "id": "D03",
+        "sev": 2,
+        "where": "sequence (after 08-planet-orbit-02)",
+        "note": "the planet and all detail vanish from one shot to the next"
+       },
+       {
+        "id": "D04",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "nothing is lit: no plasma, airglow or surface"
+       },
+       {
+        "id": "D05",
+        "sev": 0
+       },
+       {
+        "id": "D06",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "no content"
+       },
+       {
+        "id": "D07",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "empty"
+       },
+       {
+        "id": "D08",
+        "sev": 0
+       },
+       {
+        "id": "D09",
+        "sev": 0
+       },
+       {
+        "id": "D10",
+        "sev": 0
+       },
+       {
+        "id": "D11",
+        "sev": 0
+       },
+       {
+        "id": "D12",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "the frame is entirely black: render failure"
+       },
+       {
+        "id": "D13",
+        "sev": 0
+       },
+       {
+        "id": "D14",
+        "sev": 0
+       },
+       {
+        "id": "D15",
+        "sev": 3,
+        "where": "frame",
+        "note": "no subject"
+       },
+       {
+        "id": "D16",
+        "sev": 0
+       }
+      ]
+     },
+     "10-landscape-01": {
+      "quality": 0,
+      "defects": [
+       {
+        "id": "D01",
+        "sev": 0
+       },
+       {
+        "id": "D02",
+        "sev": 0
+       },
+       {
+        "id": "D03",
+        "sev": 2,
+        "where": "sequence (between 09-entry and 10-landscape-02)",
+        "note": "no terrain; content only appears in the next shot"
+       },
+       {
+        "id": "D04",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "terrain is unlit or not rendered"
+       },
+       {
+        "id": "D05",
+        "sev": 0
+       },
+       {
+        "id": "D06",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "no terrain, no horizon"
+       },
+       {
+        "id": "D07",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "empty"
+       },
+       {
+        "id": "D08",
+        "sev": 0
+       },
+       {
+        "id": "D09",
+        "sev": 0
+       },
+       {
+        "id": "D10",
+        "sev": 0
+       },
+       {
+        "id": "D11",
+        "sev": 0
+       },
+       {
+        "id": "D12",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "the frame is essentially black; the landscape is not rendered"
+       },
+       {
+        "id": "D13",
+        "sev": 1,
+        "where": "top-right corner glow (x>1150, y<40)",
+        "note": "a warm light source lights nothing in the scene"
+       },
+       {
+        "id": "D14",
+        "sev": 0
+       },
+       {
+        "id": "D15",
+        "sev": 3,
+        "where": "frame",
+        "note": "the only content is a few stars along the top edge"
+       },
+       {
+        "id": "D16",
+        "sev": 0
+       }
+      ]
+     },
+     "10-landscape-02": {
+      "quality": 1,
+      "defects": [
+       {
+        "id": "D01",
+        "sev": 2,
+        "where": "all facades",
+        "note": "the same window grid (size, spacing, brightness) is copied onto every building"
+       },
+       {
+        "id": "D02",
+        "sev": 0
+       },
+       {
+        "id": "D03",
+        "sev": 2,
+        "where": "lower 61% (y>278)",
+        "note": "the ground plane and street are missing: a hole in the world"
+       },
+       {
+        "id": "D04",
+        "sev": 2,
+        "where": "facades",
+        "note": "untextured boxes with even shading; no ground, no contact shadows"
+       },
+       {
+        "id": "D05",
+        "sev": 1,
+        "where": "windows at the vanishing point (x~480-640, y~150-280)",
+        "note": "distant windows collapse into stair-stepped slivers"
+       },
+       {
+        "id": "D06",
+        "sev": 2,
+        "where": "street",
+        "note": "no people, cars, lamps or signs; windows are huge white quads"
+       },
+       {
+        "id": "D07",
+        "sev": 3,
+        "where": "whole street",
+        "note": "no life, no street furniture, no sign of anyone living here beyond lit windows"
+       },
+       {
+        "id": "D08",
+        "sev": 0
+       },
+       {
+        "id": "D09",
+        "sev": 0
+       },
+       {
+        "id": "D10",
+        "sev": 3,
+        "where": "all windows",
+        "note": "flat clipped white rectangles with no interiors, frames or variation"
+       },
+       {
+        "id": "D11",
+        "sev": 0
+       },
+       {
+        "id": "D12",
+        "sev": 3,
+        "where": "from y~278 to the bottom",
+        "note": "a ruler-straight horizontal cut; everything below it is pure black"
+       },
+       {
+        "id": "D13",
+        "sev": 1,
+        "where": "top-right sky glow",
+        "note": "a warm sunset-like haze in a night scene with no clear source"
+       },
+       {
+        "id": "D14",
+        "sev": 2,
+        "where": "buildings",
+        "note": "generic procedural box city"
+       },
+       {
+        "id": "D15",
+        "sev": 3,
+        "where": "frame",
+        "note": "content is confined to the top 39%; the bottom is dead black"
+       },
+       {
+        "id": "D16",
+        "sev": 1,
+        "where": "facades",
+        "note": "muddy red-brown"
+       }
+      ]
+     },
+     "11-street-01": {
+      "quality": 1,
+      "defects": [
+       {
+        "id": "D01",
+        "sev": 2,
+        "where": "all facades",
+        "note": "the same window grid on every block"
+       },
+       {
+        "id": "D02",
+        "sev": 0
+       },
+       {
+        "id": "D03",
+        "sev": 2,
+        "where": "y>302",
+        "note": "ground plane missing"
+       },
+       {
+        "id": "D04",
+        "sev": 2,
+        "where": "facades",
+        "note": "flat untextured boxes; no ground, no contact shadows"
+       },
+       {
+        "id": "D05",
+        "sev": 1,
+        "where": "window columns at the vanishing point (x~590-640, y~50-300)",
+        "note": "1-px window slivers stair-step and will shimmer"
+       },
+       {
+        "id": "D06",
+        "sev": 2,
+        "where": "street",
+        "note": "nothing at human scale"
+       },
+       {
+        "id": "D07",
+        "sev": 3,
+        "where": "street",
+        "note": "no life or street furniture"
+       },
+       {
+        "id": "D08",
+        "sev": 0
+       },
+       {
+        "id": "D09",
+        "sev": 0
+       },
+       {
+        "id": "D10",
+        "sev": 3,
+        "where": "windows, especially on the right (x~1120-1210, y~40-300)",
+        "note": "flat clipped white quads"
+       },
+       {
+        "id": "D11",
+        "sev": 2,
+        "where": "windows at x~335-350,y~200-255 and x~720-740,y~180-220",
+        "note": "stipple/dither patterns inside the window quads"
+       },
+       {
+        "id": "D12",
+        "sev": 3,
+        "where": "y>302",
+        "note": "the lower 58% is solid black below a ruler-straight cut"
+       },
+       {
+        "id": "D13",
+        "sev": 1,
+        "where": "top-right haze",
+        "note": "warm haze with no source"
+       },
+       {
+        "id": "D14",
+        "sev": 2,
+        "where": "buildings",
+        "note": "generic box city"
+       },
+       {
+        "id": "D15",
+        "sev": 3,
+        "where": "frame",
+        "note": "bottom half dead black"
+       },
+       {
+        "id": "D16",
+        "sev": 1,
+        "where": "facades",
+        "note": "muddy brown"
+       }
+      ]
+     },
+     "11-street-02": {
+      "quality": 1,
+      "defects": [
+       {
+        "id": "D01",
+        "sev": 2,
+        "where": "all facades",
+        "note": "the same window grid copied onto every building"
+       },
+       {
+        "id": "D02",
+        "sev": 0
+       },
+       {
+        "id": "D03",
+        "sev": 2,
+        "where": "y>320",
+        "note": "ground plane missing"
+       },
+       {
+        "id": "D04",
+        "sev": 2,
+        "where": "facades",
+        "note": "flat boxes; no ground or contact shadows"
+       },
+       {
+        "id": "D05",
+        "sev": 2,
+        "where": "stippled windows and distant columns (x~560-620)",
+        "note": "regular dot patterns cause moire; 1-px slivers at the vanishing point"
+       },
+       {
+        "id": "D06",
+        "sev": 2,
+        "where": "street",
+        "note": "nothing at human scale"
+       },
+       {
+        "id": "D07",
+        "sev": 3,
+        "where": "street",
+        "note": "no life"
+       },
+       {
+        "id": "D08",
+        "sev": 0
+       },
+       {
+        "id": "D09",
+        "sev": 0
+       },
+       {
+        "id": "D10",
+        "sev": 3,
+        "where": "upper-right windows (x~1160-1270, y~30-170) and haze",
+        "note": "pure white quads inside a clipped haze"
+       },
+       {
+        "id": "D11",
+        "sev": 2,
+        "where": "x~850-880,y~0-65; x~895-930,y~55-130; x~1160-1260,y~235-315",
+        "note": "dithered speckle patches (screen-door transparency)"
+       },
+       {
+        "id": "D12",
+        "sev": 3,
+        "where": "y>320",
+        "note": "the lower 56% is pure black below a straight cut"
+       },
+       {
+        "id": "D13",
+        "sev": 1,
+        "where": "top-right haze",
+        "note": "the warm sky glow lights the facades unevenly"
+       },
+       {
+        "id": "D14",
+        "sev": 2,
+        "where": "buildings",
+        "note": "generic box city"
+       },
+       {
+        "id": "D15",
+        "sev": 3,
+        "where": "frame",
+        "note": "bottom half dead black"
+       },
+       {
+        "id": "D16",
+        "sev": 1,
+        "where": "facades",
+        "note": "muddy brown-orange"
+       }
+      ]
+     },
+     "12-drive-01": {
+      "quality": 0,
+      "defects": [
+       {
+        "id": "D01",
+        "sev": 0
+       },
+       {
+        "id": "D02",
+        "sev": 0
+       },
+       {
+        "id": "D03",
+        "sev": 2,
+        "where": "sequence (after 11-street-02)",
+        "note": "the city and ground vanish from one shot to the next"
+       },
+       {
+        "id": "D04",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "nothing is lit: no road, vehicle or terrain"
+       },
+       {
+        "id": "D05",
+        "sev": 0
+       },
+       {
+        "id": "D06",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "no content to judge scale by"
+       },
+       {
+        "id": "D07",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "empty"
+       },
+       {
+        "id": "D08",
+        "sev": 0
+       },
+       {
+        "id": "D09",
+        "sev": 0
+       },
+       {
+        "id": "D10",
+        "sev": 0
+       },
+       {
+        "id": "D11",
+        "sev": 0
+       },
+       {
+        "id": "D12",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "the scene is missing; only an orange glow wedge remains"
+       },
+       {
+        "id": "D13",
+        "sev": 1,
+        "where": "top-right glow wedge (x~620-1280, y~0-160)",
+        "note": "a bright warm source lights nothing"
+       },
+       {
+        "id": "D14",
+        "sev": 0
+       },
+       {
+        "id": "D15",
+        "sev": 3,
+        "where": "frame",
+        "note": "the only content is a diagonal glow wedge in the top-right corner"
+       },
+       {
+        "id": "D16",
+        "sev": 0
+       }
+      ]
+     },
+     "12-drive-02": {
+      "quality": 0,
+      "defects": [
+       {
+        "id": "D01",
+        "sev": 0
+       },
+       {
+        "id": "D02",
+        "sev": 0
+       },
+       {
+        "id": "D03",
+        "sev": 2,
+        "where": "sequence (after 11-street-02)",
+        "note": "the city and ground vanish from one shot to the next"
+       },
+       {
+        "id": "D04",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "nothing is lit: no road, vehicle or terrain"
+       },
+       {
+        "id": "D05",
+        "sev": 0
+       },
+       {
+        "id": "D06",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "no content to judge scale by"
+       },
+       {
+        "id": "D07",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "empty"
+       },
+       {
+        "id": "D08",
+        "sev": 0
+       },
+       {
+        "id": "D09",
+        "sev": 0
+       },
+       {
+        "id": "D10",
+        "sev": 0
+       },
+       {
+        "id": "D11",
+        "sev": 0
+       },
+       {
+        "id": "D12",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "the scene is missing; only an orange glow wedge remains"
+       },
+       {
+        "id": "D13",
+        "sev": 1,
+        "where": "top-right glow wedge (x~560-1280, y~0-180)",
+        "note": "a bright warm source lights nothing"
+       },
+       {
+        "id": "D14",
+        "sev": 0
+       },
+       {
+        "id": "D15",
+        "sev": 3,
+        "where": "frame",
+        "note": "the only content is a diagonal glow wedge in the top-right corner"
+       },
+       {
+        "id": "D16",
+        "sev": 0
+       }
+      ]
+     },
+     "S-signature-contact-sheet": {
+      "quality": 1,
+      "defects": [
+       {
+        "id": "D01",
+        "sev": 1,
+        "where": "row 3, cols 3-4 (city)",
+        "note": "the same window grid on every building"
+       },
+       {
+        "id": "D02",
+        "sev": 0
+       },
+       {
+        "id": "D03",
+        "sev": 3,
+        "where": "whole sequence: row 2 col 1 to col 2; row 2 col 6 to row 3 col 3",
+        "note": "no continuous zoom: hard jumps between unrelated renders (bokeh disc to pink nebula), and the descent from planet to city passes through slate and black frames with no terrain"
+       },
+       {
+        "id": "D04",
+        "sev": 2,
+        "where": "row 2 col 6 (planet); row 3 cols 3-4 (city)",
+        "note": "featureless sphere and untextured boxes"
+       },
+       {
+        "id": "D05",
+        "sev": 1,
+        "where": "row 1 cols 3-4",
+        "note": "point fields sparkle at thumbnail size"
+       },
+       {
+        "id": "D06",
+        "sev": 2,
+        "where": "whole sheet",
+        "note": "each scale is a separate render and no reference object carries over, so the transitions do not convey the zoom"
+       },
+       {
+        "id": "D07",
+        "sev": 3,
+        "where": "row 3 cols 1-2; row 2 col 5",
+        "note": "several sequence frames are black or nearly black"
+       },
+       {
+        "id": "D08",
+        "sev": 0
+       },
+       {
+        "id": "D09",
+        "sev": 2,
+        "where": "row 3 col 1",
+        "note": "flat dark slate-grey haze with no black point and no content"
+       },
+       {
+        "id": "D10",
+        "sev": 2,
+        "where": "row 2 cols 1, 4, 5; row 3 cols 3-4",
+        "note": "blown white disc band, star blobs and window quads"
+       },
+       {
+        "id": "D11",
+        "sev": 1,
+        "where": "row 1 cols 3 and 6",
+        "note": "grainy particle fields"
+       },
+       {
+        "id": "D12",
+        "sev": 3,
+        "where": "row 2 col 1; row 3 cols 2-4",
+        "note": "a square-clipped bokeh sprite, a blank frame and half-black city frames"
+       },
+       {
+        "id": "D13",
+        "sev": 0
+       },
+       {
+        "id": "D14",
+        "sev": 2,
+        "where": "whole sheet",
+        "note": "looks like a particle demo throughout; the only shot that looks documentary is row 2 col 3 (a galactic band with pink HII knots)"
+       },
+       {
+        "id": "D15",
+        "sev": 2,
+        "where": "row 2 col 5 (star cut by top edge); row 1 cols 1, 5; row 2 col 6",
+        "note": "subjects are tiny and centred, or cut off"
+       },
+       {
+        "id": "D16",
+        "sev": 2,
+        "where": "whole sheet",
+        "note": "no consistent grade: greyscale, beige, salmon, white, steel blue, slate, orange"
+       }
+      ]
+     },
+     "S-signature-frame-02": {
+      "quality": 3,
+      "defects": [
+       {
+        "id": "D01",
+        "sev": 0
+       },
+       {
+        "id": "D02",
+        "sev": 0
+       },
+       {
+        "id": "D03",
+        "sev": 0
+       },
+       {
+        "id": "D04",
+        "sev": 1,
+        "where": "ball",
+        "note": "points all equally bright; junction nodes do not glow"
+       },
+       {
+        "id": "D05",
+        "sev": 1,
+        "where": "filament points",
+        "note": "hard 1-2 px dots that will sparkle"
+       },
+       {
+        "id": "D06",
+        "sev": 2,
+        "where": "whole ball (x~455-835, y~170-555)",
+        "note": "no depth falloff and no galaxies for scale"
+       },
+       {
+        "id": "D07",
+        "sev": 1,
+        "where": "left and right thirds",
+        "note": "empty black on both sides"
+       },
+       {
+        "id": "D08",
+        "sev": 0
+       },
+       {
+        "id": "D09",
+        "sev": 0
+       },
+       {
+        "id": "D10",
+        "sev": 1,
+        "where": "densest filament, lower centre (x~650-690, y~450-540)",
+        "note": "saturates to flat white"
+       },
+       {
+        "id": "D11",
+        "sev": 2,
+        "where": "entire ball",
+        "note": "salt-and-pepper point speckle; no gas between points"
+       },
+       {
+        "id": "D12",
+        "sev": 1,
+        "where": "ball silhouette",
+        "note": "data volume clipped to a sphere"
+       },
+       {
+        "id": "D13",
+        "sev": 2,
+        "where": "silhouette vs void",
+        "note": "cosmic web shown as a finite ball in a void"
+       },
+       {
+        "id": "D14",
+        "sev": 2,
+        "where": "subject",
+        "note": "looks like a point-cloud data visualisation"
+       },
+       {
+        "id": "D15",
+        "sev": 2,
+        "where": "frame",
+        "note": "ball dead centre with matching empty sides"
+       },
+       {
+        "id": "D16",
+        "sev": 2,
+        "where": "whole image",
+        "note": "white on black only"
+       }
+      ]
+     },
+     "S-signature-frame-05": {
+      "quality": 2,
+      "defects": [
+       {
+        "id": "D01",
+        "sev": 0
+       },
+       {
+        "id": "D02",
+        "sev": 0
+       },
+       {
+        "id": "D03",
+        "sev": 0
+       },
+       {
+        "id": "D04",
+        "sev": 1,
+        "where": "galaxy",
+        "note": "no dust lanes; it glows evenly"
+       },
+       {
+        "id": "D05",
+        "sev": 0
+       },
+       {
+        "id": "D06",
+        "sev": 2,
+        "where": "whole frame",
+        "note": "a galaxy ~85 px wide with nothing to show its scale"
+       },
+       {
+        "id": "D07",
+        "sev": 2,
+        "where": "frame outside the galaxy",
+        "note": "~98% empty black"
+       },
+       {
+        "id": "D08",
+        "sev": 0
+       },
+       {
+        "id": "D09",
+        "sev": 0
+       },
+       {
+        "id": "D10",
+        "sev": 2,
+        "where": "core (x~620-660, y~345-375)",
+        "note": "blown to flat white"
+       },
+       {
+        "id": "D11",
+        "sev": 1,
+        "where": "faint tan halo around the disc",
+        "note": "grainy"
+       },
+       {
+        "id": "D12",
+        "sev": 1,
+        "where": "soft grey blob at the bottom edge (x~575, y~697)",
+        "note": "a stray out-of-focus sprite cut off by the frame edge"
+       },
+       {
+        "id": "D13",
+        "sev": 0
+       },
+       {
+        "id": "D14",
+        "sev": 3,
+        "where": "galaxy",
+        "note": "a logo-like symmetric two-arm swirl"
+       },
+       {
+        "id": "D15",
+        "sev": 3,
+        "where": "frame",
+        "note": "tiny subject dead centre"
+       },
+       {
+        "id": "D16",
+        "sev": 1,
+        "where": "galaxy",
+        "note": "beige and white only"
+       }
+      ]
+     },
+     "S-signature-frame-08": {
+      "quality": 3,
+      "defects": [
+       {
+        "id": "D01",
+        "sev": 0
+       },
+       {
+        "id": "D02",
+        "sev": 0
+       },
+       {
+        "id": "D03",
+        "sev": 0
+       },
+       {
+        "id": "D04",
+        "sev": 2,
+        "where": "central dark globule (x~630-700, y~280-340)",
+        "note": "flat black blob with no ionisation rim next to hot stars (x~625,y~345)"
+       },
+       {
+        "id": "D05",
+        "sev": 1,
+        "where": "star points",
+        "note": "crisp points that will shimmer"
+       },
+       {
+        "id": "D06",
+        "sev": 2,
+        "where": "gas everywhere",
+        "note": "only low-frequency blur with no fine structure; reads as nearby fog, not light-years"
+       },
+       {
+        "id": "D07",
+        "sev": 0
+       },
+       {
+        "id": "D08",
+        "sev": 0
+       },
+       {
+        "id": "D09",
+        "sev": 0
+       },
+       {
+        "id": "D10",
+        "sev": 0
+       },
+       {
+        "id": "D11",
+        "sev": 1,
+        "where": "whole frame",
+        "note": "an even star sprinkle reads as speckle"
+       },
+       {
+        "id": "D12",
+        "sev": 2,
+        "where": "radial streaks; dotted streak at right (x~900-1280, y~265)",
+        "note": "radial-blur filter look; a stray line of dots crosses the nebula"
+       },
+       {
+        "id": "D13",
+        "sev": 1,
+        "where": "radial structure",
+        "note": "the streaks converge exactly on the frame centre, like camera motion blur"
+       },
+       {
+        "id": "D14",
+        "sev": 2,
+        "where": "whole frame",
+        "note": "the warp-speed tunnel cliche"
+       },
+       {
+        "id": "D15",
+        "sev": 1,
+        "where": "centre",
+        "note": "the focal point is a dark lump"
+       },
+       {
+        "id": "D16",
+        "sev": 2,
+        "where": "whole frame",
+        "note": "a single dusty salmon cast over everything"
+       }
+      ]
+     },
+     "S-signature-frame-11": {
+      "quality": 1,
+      "defects": [
+       {
+        "id": "D01",
+        "sev": 0
+       },
+       {
+        "id": "D02",
+        "sev": 0
+       },
+       {
+        "id": "D03",
+        "sev": 0
+       },
+       {
+        "id": "D04",
+        "sev": 3,
+        "where": "star blob, top centre (x~380-820, y~0-230)",
+        "note": "a plain Gaussian with no surface"
+       },
+       {
+        "id": "D05",
+        "sev": 0
+       },
+       {
+        "id": "D06",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "reads as a flashlight or spotlight"
+       },
+       {
+        "id": "D07",
+        "sev": 3,
+        "where": "lower two-thirds",
+        "note": "empty black except one star at x~662,y~541"
+       },
+       {
+        "id": "D08",
+        "sev": 0
+       },
+       {
+        "id": "D09",
+        "sev": 0
+       },
+       {
+        "id": "D10",
+        "sev": 3,
+        "where": "blob core (x~500-700, y~0-90)",
+        "note": "flat clipped white"
+       },
+       {
+        "id": "D11",
+        "sev": 0
+       },
+       {
+        "id": "D12",
+        "sev": 0
+       },
+       {
+        "id": "D13",
+        "sev": 0
+       },
+       {
+        "id": "D14",
+        "sev": 2,
+        "where": "blob",
+        "note": "spotlight or default glow"
+       },
+       {
+        "id": "D15",
+        "sev": 3,
+        "where": "top edge",
+        "note": "the top edge cuts off the centre of the subject; ~70% dead black below"
+       },
+       {
+        "id": "D16",
+        "sev": 1,
+        "where": "blob",
+        "note": "pure white, no colour temperature"
+       }
+      ]
+     },
+     "S-signature-frame-14": {
+      "quality": 0,
+      "defects": [
+       {
+        "id": "D01",
+        "sev": 0
+       },
+       {
+        "id": "D02",
+        "sev": 0
+       },
+       {
+        "id": "D03",
+        "sev": 2,
+        "where": "sequence position (between frames 13 and 15)",
+        "note": "a black gap in the descent: planet, slate haze, black, then city"
+       },
+       {
+        "id": "D04",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "nothing lit"
+       },
+       {
+        "id": "D05",
+        "sev": 0
+       },
+       {
+        "id": "D06",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "no content"
+       },
+       {
+        "id": "D07",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "empty"
+       },
+       {
+        "id": "D08",
+        "sev": 0
+       },
+       {
+        "id": "D09",
+        "sev": 0
+       },
+       {
+        "id": "D10",
+        "sev": 0
+       },
+       {
+        "id": "D11",
+        "sev": 0
+       },
+       {
+        "id": "D12",
+        "sev": 3,
+        "where": "whole frame",
+        "note": "the frame is entirely black: render failure"
+       },
+       {
+        "id": "D13",
+        "sev": 0
+       },
+       {
+        "id": "D14",
+        "sev": 0
+       },
+       {
+        "id": "D15",
+        "sev": 3,
+        "where": "frame",
+        "note": "no subject"
+       },
+       {
+        "id": "D16",
+        "sev": 0
+       }
+      ]
+     },
+     "S-signature-frame-16": {
+      "quality": 1,
+      "defects": [
+       {
+        "id": "D01",
+        "sev": 2,
+        "where": "all facades",
+        "note": "the same window grid copied onto every building"
+       },
+       {
+        "id": "D02",
+        "sev": 0
+       },
+       {
+        "id": "D03",
+        "sev": 2,
+        "where": "y>320",
+        "note": "ground plane missing"
+       },
+       {
+        "id": "D04",
+        "sev": 2,
+        "where": "facades",
+        "note": "flat boxes; no ground or contact shadows"
+       },
+       {
+        "id": "D05",
+        "sev": 2,
+        "where": "stippled windows and distant columns (x~560-620)",
+        "note": "moire dot patterns and 1-px slivers"
+       },
+       {
+        "id": "D06",
+        "sev": 2,
+        "where": "street",
+        "note": "nothing at human scale"
+       },
+       {
+        "id": "D07",
+        "sev": 3,
+        "where": "street",
+        "note": "no life"
+       },
+       {
+        "id": "D08",
+        "sev": 0
+       },
+       {
+        "id": "D09",
+        "sev": 0
+       },
+       {
+        "id": "D10",
+        "sev": 3,
+        "where": "upper-right windows (x~1160-1270, y~30-170)",
+        "note": "pure white quads in a clipped haze"
+       },
+       {
+        "id": "D11",
+        "sev": 2,
+        "where": "x~850-880,y~0-65; x~895-930,y~55-130; x~1160-1260,y~235-315",
+        "note": "dithered speckle patches"
+       },
+       {
+        "id": "D12",
+        "sev": 3,
+        "where": "y>320",
+        "note": "the lower 56% is pure black below a straight cut"
+       },
+       {
+        "id": "D13",
+        "sev": 1,
+        "where": "top-right haze",
+        "note": "the warm glow has no clear source"
+       },
+       {
+        "id": "D14",
+        "sev": 2,
+        "where": "buildings",
+        "note": "generic box city"
+       },
+       {
+        "id": "D15",
+        "sev": 3,
+        "where": "frame",
+        "note": "bottom half dead black"
+       },
+       {
+        "id": "D16",
+        "sev": 1,
+        "where": "facades",
+        "note": "muddy brown-orange"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "preference": "none",
+  "confidence": 0.85,
+  "reasons": [
+   "The surface part of the journey is mostly blank frames. 09-entry-01, 09-entry-02, 10-landscape-01, 12-drive-01, 12-drive-02 and S-signature-frame-14 are black or near-black (D12/D07/D15 sev 3), whereas 08-planet-orbit-02 at least shows a lit planet. S-signature-contact-sheet confirms that the descent from orbit to street is broken (D03 sev 3).",
+   "The street shots (10-landscape-02, 11-street-01, 11-street-02, S-signature-frame-16) are the only ground-level content, and each loses the lower 56-61% of the frame to pure black below a ruler-straight line (D12 sev 3, D15 sev 3). What remains is boxes with the same window grid copied onto each one, blown white window quads (D01 sev 2, D10 sev 3) and stippled dither patches (D11 sev 2). These are worse than even the weakest space frames.",
+   "The space frames are the strongest but still look like a particle demo. 06-nebula-01 (4/10, best in the set) is let down by a dark occlusion halo around the shell and salt-sprinkle stars (D12 sev 2, D11 sev 2). 04-galaxy-02 is sandy with a blown core and no dust (D11/D10/D04 sev 2). 05-disk-02 shows a bokeh sprite clipped to a square (D12 sev 3). 01-web-wide-01, 03-group-02, 07-system-02 and 08-planet-orbit-01 leave tiny or featureless subjects in dead black (D06/D15 sev 3)."
+  ],
+  "top_defects": [
+   "D12 sev 3, blank renders: 09-entry-01, 09-entry-02, 10-landscape-01, 12-drive-01, 12-drive-02 and S-signature-frame-14 are black or near-black",
+   "D12/D15 sev 3, missing ground: 10-landscape-02, 11-street-01, 11-street-02 and S-signature-frame-16 are pure black below a straight line at y~280-320",
+   "D06 sev 3, no scale cues: 05-disk-01 and 05-disk-02 read as macro bokeh of sugar or city lights, 07-system-02 and S-signature-frame-11 as a torch in fog, 08-planet-orbit-02 as a billiard ball, 01-web-wide-01 as a dandelion head"
+  ],
+  "refs_gaps": []
+ },
+ "outcome": {
+  "winner": "none",
+  "newScore": 14,
+  "oldScore": null,
+  "confidence": 0.85
+ }
 }

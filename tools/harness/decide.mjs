@@ -15,7 +15,7 @@ const opt = (k, d = null) => (a.includes(k) ? a[a.indexOf(k) + 1] : d);
 const iter = opt('--iter');
 const round = opt('--round');
 const L = loadLog();
-const base = opt('--base') || [...L.iterations].reverse().find((x) => x.kept)?.iter || null;
+const base = opt('--base') || [...L.iterations].reverse().find((x) => x.kept && x.iter !== iter)?.iter || null;
 const rep = JSON.parse(fs.readFileSync(path.join(ROOT, 'shots', iter, 'report.json'), 'utf8'));
 const baseRep = base ? JSON.parse(fs.readFileSync(path.join(ROOT, 'shots', base, 'report.json'), 'utf8')) : null;
 const reasons = [];
@@ -38,7 +38,7 @@ if (round) {
   const rr = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/critic/rounds', `r${round}.json`), 'utf8'));
   critic = rr.outcome || null;
   if (!critic) reasons.push('critic verdict missing');
-  else if (critic.winner !== 'new') reasons.push(`critic preferred ${critic.winner}`);
+  else if (rr.old && critic.winner !== 'new') reasons.push(`critic preferred ${critic.winner}`);   // score-only rounds have no old set
 }
 const kept = base === null ? rep.testsPass !== false : reasons.length === 0;
 const failing = Object.entries(now).filter(([, v]) => !v.pass).map(([k]) => k);
