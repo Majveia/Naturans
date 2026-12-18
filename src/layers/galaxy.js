@@ -147,7 +147,11 @@ export class GalaxyLayer extends Layer {
     // Camera distance to the nebula (pc): the volume is drawn only when it covers enough pixels.
     const nc = this.nebulaCentre;
     const dn = Math.hypot(view.pos[0] - nc[0], view.pos[1] - nc[1], view.pos[2] - nc[2]);
-    this.nebulaGain = ctx.lod.decide('galaxy.nebula', () => 1 - logFade(dn, 2500, 6000));
+    // …and only when it can show at all: its brightest surface (≈3e-6 kcd/m², ×3 margin) times the
+    // exposure must reach ~0.3 of an 8-bit step after tone mapping. Below that the ray march costs
+    // up to ~600 ms SwiftShader per frame for pixels that are exactly 0 (planet-orbit at ev −4.8).
+    const peak = 1e-5 * view.exposure;
+    this.nebulaGain = ctx.lod.decide('galaxy.nebula', () => (1 - logFade(dn, 2500, 6000)) * logFade(peak, 2e-4, 8e-4));
   }
 
   prepare(ctx, view) {
