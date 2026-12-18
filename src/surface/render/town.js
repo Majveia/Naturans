@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { TOWN_SITE } from '../town-layout.js';
 import { COMMON } from '../../planet/render/common.js';
 import { logFade } from '../../engine/lod.js';
+import { afterSky } from '../../planet/render/terrain-render.js';
 
 const BLD_VS = COMMON + /* glsl */`
 in vec3 position;
@@ -158,10 +159,11 @@ export class TownRenderer {
     }
     const tex = new THREE.CanvasTexture(cv);
     tex.flipY = false;
-    tex.minFilter = THREE.LinearMipmapLinearFilter;
+    // Smooth content (roads, pools, plateau) at 2.7 m/texel: bilinear without mips is enough and is
+    // the cheapest fetch for the surface shaders.
+    tex.minFilter = THREE.LinearFilter;
     tex.magFilter = THREE.LinearFilter;
-    tex.generateMipmaps = true;
-    tex.anisotropy = 4;
+    tex.generateMipmaps = false;
     tex.colorSpace = THREE.NoColorSpace;
     return { tex, rect: [x0, y0, 1 / (x1 - x0), 1 / (y1 - y0)] };
   }
@@ -212,7 +214,10 @@ export class TownRenderer {
     this.group.visible = this.gain > 0;
     this.mat.uniforms.gain.value = gain * this.gain;
     this.mat.uniforms.windowLum.value = 0.035 * view.exposure;   // ~35 cd/m² lit window
+    // Draw after the sky shell when it would otherwise overwrite us (see terrain-render.js afterSky).
+    const after = afterSky(this.layer);
+    this.mesh.renderOrder = after ? 1 : 0;
     this.mat.blending = additive ? THREE.AdditiveBlending : THREE.NoBlending;
-    this.mat.transparent = additive;
+    this.mat.transparent = additive || after;
   }
 }
