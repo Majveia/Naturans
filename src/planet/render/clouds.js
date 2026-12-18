@@ -23,6 +23,7 @@ const SIZE = 512;
 const KINDS = { cumulus: 0, stratus: 1, cirrus: 2 };
 // Deck detail noise per kind: amplitude, anisotropic scale (planet frame; z = spin axis).
 const DETAIL = [[0.1, 1, 1, 1], [0.05, 1, 1, 1.5], [0.08, 0.5, 0.5, 3.0]];
+const CONTRAST = [2.2, 1.6, 1.8];
 
 // Gradient noise (pcg3d hash), value range ≈ [-1, 1].
 export const NOISE_GLSL = /* glsl */`
@@ -72,6 +73,8 @@ uniform float size;
 uniform vec3 townDir;
 uniform float bias;      // added to the potential: sets the global cover (calibrated, see calibrate())
 uniform int kind;        // 0 cumulus (convective + cyclones), 1 stratus (broad decks), 2 cirrus (thin streaks)
+uniform float contrast;  // steepens the potential about the 0.5 threshold (1 while calibrating), so the
+                         // deck's detail noise frays the cloud edges instead of speckling broad areas
 out vec4 o;
 ${NOISE_GLSL}
 // GL cube-map face orientation: texel (s, t) of face → direction.
@@ -148,7 +151,10 @@ void main() {
     float la = radians(hemi * (13.0 + 9.0 * h11(fi * 7.3)));
     float lo = 6.2831853 * h11(fi * 11.9);
     vec3 c = vec3(cos(la) * cos(lo), cos(la) * sin(lo), sin(la));
-    trop = max(trop, spiral(d, c, 0.05, 3.0, 3.0, 0.004, fi, 0.0, 0.0));
+    // Central dense overcast (~250 km) around the eye, and the rain bands.
+    float a = length(d - c);
+    float cdo = exp(-pow(a / 0.024, 2.0)) * (1.0 - exp(-pow(a / 0.0045, 2.0)));
+    trop = max(trop, spiral(d, c, 0.065, 2.0, 2.2, 0.005, fi, 0.0, 0.0) + 0.8 * cdo);
   }
   pot += cyc + 0.8 * trop;
   float tauS = clamp(0.2 + 0.25 * storm + 0.7 * conv + 0.6 * trop + 0.35 * cyc, 0.08, 1.0);
@@ -160,12 +166,12 @@ void main() {
     top = clamp(0.12 + 0.1 * storm + 0.3 * trop, 0.1, 0.6);
   } else if (kind == 2) {
     // Cirrus: thin ice streaks drawn out along the jets, plus the cyclones' shields.
-    float streak = fbm(d * vec3(2.6, 2.6, 18.0) + 0.9 * wv, 4);
+    float streak = fbm(d * vec3(3.0, 3.0, 11.0) + 1.4 * wv, 4);
     pot = 0.37 + 0.42 * streak + 0.18 * large + 0.06 * storm - 0.05 * subtrop + 0.45 * cyc + 0.6 * trop;
     tauS = clamp(0.05 + 0.08 * storm + 0.25 * cyc + 0.5 * trop, 0.04, 0.7);
     top = clamp(0.75 + 0.2 * storm, 0.6, 1.0);
   }
-  pot += bias;
+  pot = 0.5 + (pot + bias - 0.5) * contrast;
   // Clear coastal air around the town (the descent and the street are under a clear dusk sky).
   float dt = acos(clamp(dot(d, townDir), -1.0, 1.0));
   pot -= 0.7 * (1.0 - smoothstep(0.028, 0.085, dt));
@@ -216,11 +222,13 @@ void main() {
   vec3 n = p / RC;
   vec4 c = texture(cloudMap, n);
   float foot = t * pixAng;
-  float pot = c.r + detail(p, foot);
+  float det = detail(p, foot);
+  float pot = c.r + det;
   float w = 0.035 + clamp(foot / 60000.0, 0.0, 0.25);
   float cov = smoothstep(0.5 - w, 0.5 + w, pot);
   if (cov < 0.003) discard;
-  float tau = c.g * 60.0 * (0.35 + 0.65 * smoothstep(0.5, 0.8, pot));
+  // Optical depth: thin at the edges, thick in the cores, with turret-scale texture from the detail.
+  float tau = c.g * 60.0 * (0.35 + 0.65 * smoothstep(0.5, 0.8, pot)) * (0.55 + 0.9 * smoothstep(-0.12, 0.12, det));
   float alpha = cov * (1.0 - exp(-tau));
   // Two-stream reflectance (g = 0.85) under direct sun at the deck top + skylight.
   float mu = dot(n, sunDir);
@@ -292,7 +300,7 @@ export class CloudRenderer {
     const key = `${k}:${cover.toFixed(3)}`;
     if (this.baked === key) return;
     const bias = this.calibrate(k, cover);
-    this.bake(this.rt, SIZE, k, bias);
+    this.bake(this.rt, SIZE, k, bias, CONTRAST[k]);
     this.baked = key;
     this.bias = bias;
   }
@@ -300,7 +308,7 @@ export class CloudRenderer {
   makeGenerator() {
     const mat = new THREE.RawShaderMaterial({
       glslVersion: THREE.GLSL3, vertexShader: GEN_VS, fragmentShader: GEN_FS,
-      uniforms: { face: { value: 0 }, size: { value: SIZE }, townDir: { value: this.townDir }, bias: { value: 0 }, kind: { value: 0 } },
+      uniforms: { face: { value: 0 }, size: { value: SIZE }, townDir: { value: this.townDir }, bias: { value: 0 }, kind: { value: 0 }, contrast: { value: 1 } },
       depthTest: false, depthWrite: false, blending: THREE.NoBlending,
     });
     const g = new THREE.BufferGeometry();
@@ -312,9 +320,10 @@ export class CloudRenderer {
     return { mat, scene, cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1) };
   }
 
-  bake(rt, size, kind, bias) {
+  bake(rt, size, kind, bias, contrast = 1) {
     const r = this.renderer, G = this.gen;
     G.mat.uniforms.size.value = size;
+    G.mat.uniforms.contrast.value = contrast;
     G.mat.uniforms.kind.value = kind;
     G.mat.uniforms.bias.value = bias;
     const prev = r.getRenderTarget();
