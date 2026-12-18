@@ -10,7 +10,7 @@ import { Layer } from '../world/layer.js';
 import { STAR } from '../world/system-def.js';
 import { SUN_CANDELA, blackbodyRGB } from '../core/color.js';
 import { logFade } from '../engine/lod.js';
-import { makeShared } from '../planet/render/common.js';
+import { makeShared, applyArtDir } from '../planet/render/common.js';
 import { TerrainRenderer } from '../planet/render/terrain-render.js';
 import { SkyRenderer } from '../planet/render/sky.js';
 import { TownRenderer } from '../surface/render/town.js';
@@ -33,7 +33,15 @@ export class PlanetLayer extends Layer {
     this.town.init();
     this.terrain.init();
     this.sky.init();
+    this.setArtDir(U.artDir);
     U.probes.planet = () => ({ chunks: this.terrain.selected.length, cache: this.terrain.cache.size, maxDepth: Math.max(0, ...this.terrain.selected.map((s) => s.k)) });
+  }
+
+  // Art direction (src/planet/artdir.js): surface palette now; sky coefficients via the sky renderer.
+  setArtDir(a) {
+    if (!a || !this.shared) return;
+    applyArtDir(this.shared, a);
+    if (this.sky.setArtDir) this.sky.setArtDir(a);
   }
 
   update(ctx, view) {

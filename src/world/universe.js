@@ -13,6 +13,7 @@ import { Terrain, enuBasis } from '../planet/terrain.js';
 import { BuildingGrid } from '../surface/town-layout.js';
 import { channel } from '../cinema/rig.js';
 import { SHOTS } from '../shots/index.js';
+import { artDir, DEFAULT_ARTDIR } from '../planet/artdir.js';
 
 export { COSMOLOGY, growth } from '../cosmos/cosmology.js';
 import { growth } from '../cosmos/cosmology.js';
@@ -52,6 +53,7 @@ export class Universe {
     this.spinAxisTilt = qaxis([1, 0, 0], this.veyraDef.tilt);
     this.duskTime = 0.42 * YEAR;
     this.duskTheta = this.solveSpinForSunElevation(this.duskTime, -8 * Math.PI / 180);
+    this.artDir = artDir(DEFAULT_ARTDIR);
 
     // ---- layers ----------------------------------------------------------------------------------
     const [{ CosmosLayer }, { GalaxyLayer }, { SystemLayer }, { PlanetLayer }] = await Promise.all([
@@ -112,12 +114,22 @@ export class Universe {
     this.sunDirPlanet = qrot([-this.planetQuat[0], -this.planetQuat[1], -this.planetQuat[2], this.planetQuat[3]], this.sunDirSystem);
   }
 
+  // ---- art direction -----------------------------------------------------------------------------
+  // Veyra's look (src/planet/artdir.js). Every shot starts from the default so frames stay a pure
+  // function of (shot, t); look-dev shots switch it in their setup.
+  setArtDir(id) {
+    this.artDir = artDir(id);
+    if (this.planet) this.planet.setArtDir(this.artDir);
+    return this.artDir.id;
+  }
+
   // ---- shots -------------------------------------------------------------------------------------
   setShot(name) {
     const def = SHOTS[name];
     if (!def) throw new Error(`unknown shot ${name}`);
     this.mode = 'shot';
     this.shot = typeof def === 'function' ? def(this) : def;
+    this.setArtDir(DEFAULT_ARTDIR);
     if (this.shot.setup) this.shot.setup(this);
     const s = this.shot;
     return { name, duration: s.duration, stills: s.stills, timing: s.timing, pop: s.pop || null, void: !!s.void };
