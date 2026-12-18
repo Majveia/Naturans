@@ -36,7 +36,8 @@ void main() {
   vec3 rel = (modelMatrix * vec4(p, 1.0)).xyz;
   vec3 pp = camPlanet + rel;
   vec3 up = normalize(pp);
-  if (flatten > 0.5) { rel -= up * h; n = up; h = 0.0; }
+  // Water pass: the surface sits at sea level; vH carries the sea-bed height (negative = depth).
+  if (flatten > 0.5) { rel -= up * h; n = up; }
   vRel = rel;
   vN = n;
   vH = h;
@@ -82,19 +83,22 @@ void main() {
     float cosv = max(dot(v, up), 0.0);
     float F = 0.02 + 0.98 * pow(1.0 - cosv, 5.0);
     vec3 hv = normalize(v + sunDir);
-    float a2 = 0.09 * 0.09;
+    float a2 = artSeaRough * artSeaRough;
     float nh = max(dot(up, hv), 0.0);
     float D = a2 / (3.14159 * pow(nh * nh * (a2 - 1.0) + 1.0, 2.0));
     vec3 skyRad = sunE * skyAmbient(sinElev) / 3.14159 * 1.4;
-    col = vec3(0.004, 0.014, 0.02) * (Esky + Esun) / 3.14159 + F * skyRad + sunE * Ts * D * F * 0.25 * step(0.0, sinElev);
+    // Water body: shallow (sand/reef showing through) to deep over the first tens of metres.
+    vec3 body = mix(artSeaShallow, artSeaDeep, 1.0 - exp(-max(-vH, 0.0) / 14.0));
+    col = body * (Esky + Esun) / 3.14159 + F * skyRad + sunE * Ts * D * F * 0.25 * step(0.0, sinElev);
   } else {
-    // Ground albedo: basalt cliffs, dry gold grass, scrub, sand by the sea, snow on the high range.
+    // Ground albedo (art direction): vegetation wetter low / drier high, scrub, rock on slopes, sand by
+    // the sea, snow on the high range.
     float hn = hash12(floor(vTown * 0.25)) * 0.12;
-    vec3 grass = mix(vec3(0.16, 0.14, 0.07), vec3(0.26, 0.21, 0.11), smoothstep(80.0, 700.0, vH));
-    vec3 scrub = vec3(0.07, 0.09, 0.05);
-    vec3 rock = vec3(0.09, 0.085, 0.08);
-    vec3 sand = vec3(0.32, 0.28, 0.21);
-    vec3 snow = vec3(0.78, 0.8, 0.84);
+    vec3 grass = mix(artVeg, artVegDry, smoothstep(80.0, 700.0, vH));
+    vec3 scrub = artScrub;
+    vec3 rock = artRock;
+    vec3 sand = artSand;
+    vec3 snow = artSnow;
     col = mix(scrub, grass, 0.55 + hn);
     col = mix(col, rock, smoothstep(0.08, 0.22, slope));
     col = mix(sand, col, smoothstep(2.0, 9.0, vH));
@@ -102,7 +106,7 @@ void main() {
     // Town: plateau ground (packed dirt), roads (asphalt), lamp light pools.
     col = mix(col, vec3(0.13, 0.115, 0.1), town.b);
     col = mix(col, vec3(0.045, 0.045, 0.048), town.r);
-    col = col * (Esun + Esky) / 3.14159 + col * town.g * lampLux * vec3(1.0, 0.72, 0.45);
+    col = col * (Esun + Esky) / 3.14159 + col * town.g * lampLux * artLights;
   }
   vec3 L = col * vTr + vIns * sunE;
   outColor = vec4(min(L * gain, vec3(60000.0)), 1.0);

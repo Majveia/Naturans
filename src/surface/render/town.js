@@ -70,7 +70,7 @@ void main() {
   vec3 L = base * (Esun + Esky) / 3.14159;
   vec2 tm = (vTown - townMapRect.xy) * townMapRect.zw;
   float lamp = texture(townMap, tm).g * (1.0 - smoothstep(4.0, 14.0, vObj.z * vSize.z));
-  L += base * lamp * lampLux * vec3(1.0, 0.72, 0.45) * 0.6;
+  L += base * lamp * lampLux * artLights * 0.6;
   // Windows on walls: bays every ~3.2 m, floors every 3.6 m, ground floor taller (shopfronts).
   if (abs(vON.z) < 0.5) {
     float along = abs(vON.x) > 0.5 ? (vObj.y + 0.5) * vSize.y : (vObj.x + 0.5) * vSize.x;
