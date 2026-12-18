@@ -144,10 +144,16 @@ export function signature(U) {
     { t: 82, logD: 8.62, az: sunAz + 0.7, el: 0.42, fov: 46 },
   ];
   const eOpen = matchFrom(D, 80, U, E);
+  // The whole gibbous disk at 84 s (aim lowered onto the planet's centre), the terminator and the
+  // limb at 88 s, then down through the atmosphere with the horizon and the twilight sky in frame.
   E.keys = [
-    { t: 80, logD: channelAt(D, 80, 'logD'), az: eOpen.az, el: eOpen.el, fov: 46 },
-    { t: 87, logD: 7.2, az: -88 * deg, el: 38 * deg },
-    { t: 94, logD: 4.45, az: -100 * deg, el: 33 * deg, fov: 46 },
+    { t: 80, logD: channelAt(D, 80, 'logD'), az: eOpen.az, el: eOpen.el, fov: 46, look: [0, 0, 0] },
+    { t: 84, logD: 7.33, az: -72 * deg, el: 24 * deg, look: [0, -0.21, 0] },
+    { t: 86, look: [0, -0.36, 0] },
+    { t: 88, logD: 6.82, az: -88 * deg, el: 38 * deg, look: [0, -0.3, 0] },
+    { t: 90, look: [0, 0, 0] },
+    { t: 92, look: [0, 0.22, 0] },
+    { t: 94, logD: 4.45, az: -100 * deg, el: 33 * deg, fov: 46, look: [0, 0.22, 0] },
   ];
 
   const rig = new Rig([A, B, C1, C2, D, E, F, G]);
@@ -172,8 +178,11 @@ function sigClock() {
     { t: 68, ev: 12.0, sysDays: T0 - 40 },
     { t: 74, ev: 6.0 },
     { t: 80, ev: 2.0, sysDays: T0 },
-    { t: 86, ev: -3.6 },
-    { t: 94, ev: 4.0 },
+    { t: 84, ev: -4.8 },
+    { t: 88, ev: -4.2 },
+    { t: 90, ev: -1.0 },
+    { t: 92, ev: 4.0 },
+    { t: 94, ev: 5.5 },
     { t: 104, ev: 9.8 },
     { t: 114, ev: 10.2 },
   ];

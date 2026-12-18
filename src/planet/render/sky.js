@@ -11,6 +11,7 @@ import * as THREE from 'three';
 import { ATMO } from '../atmosphere.js';
 import { COMMON } from './common.js';
 import { AtmosphereLUTs, DISK_GLSL } from './atmo-lut.js';
+import { CloudRenderer } from './clouds.js';
 
 const SHELL_VS = /* glsl */`
 precision highp float;
@@ -97,6 +98,8 @@ export class SkyRenderer {
     this.space.visible = false;
     this.layer.scene.add(this.mesh, this.space);
     this.mode = 'inside';
+    this.clouds = new CloudRenderer(this.layer, this.shared);
+    this.clouds.init(this.layer.U.engine.renderer);
   }
 
   update() {}
@@ -110,5 +113,6 @@ export class SkyRenderer {
     for (const m of [this.mesh, this.space]) m.position.set(-cam[0], -cam[1], -cam[2]);
     this.mat.uniforms.gain.value = gain;
     this.spaceMat.uniforms.gain.value = gain;
+    this.clouds.prepare(ctx, view, gain);
   }
 }

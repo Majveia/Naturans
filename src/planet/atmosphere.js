@@ -195,7 +195,7 @@ uniform sampler2D atmoAP;      // aerial perspective: in-scattering (× A_LSCALE
 uniform sampler2D atmoAPT;     // aerial perspective: transmittance
 uniform vec4 atmoAPParams;     // x: AP max distance (m), y: 1 = AP volume valid, z: 1 = sky-view valid,
                                // w: 1 = camera in space (aerial perspective applied by the sky renderer)
-uniform samplerCube cloudMap;  // r: cover, g: optical depth / 40, b: top height / 12 km, a: unused
+uniform samplerCube cloudMap;  // r: cloud potential (> 0.5 = cloud), g: optical depth / 60, b: top / 12 km
 uniform vec4 cloudParams;      // x: 1 = clouds on, y: shadow strength, z, w: unused
 
 vec3 transToTop(float r, float mu) { return texture(atmoTrans, transUV(r, mu)).rgb; }
@@ -224,9 +224,10 @@ float cloudShadow(vec3 p, vec3 s) {
   if (r > rc) return 1.0;
   vec2 hit = raySphere(p, s, rc);
   vec3 q = p + s * max(hit.y, 0.0);
-  vec4 c = texture(cloudMap, q);
-  float tau = c.g * 40.0;
-  float block = c.r * (1.0 - exp(-tau * 0.35));
+  vec4 c = textureLod(cloudMap, q, 1.0);
+  float cov = smoothstep(0.44, 0.56, c.r);              // r: cloud potential (src/planet/render/clouds.js)
+  float tau = c.g * 60.0 * (0.35 + 0.65 * smoothstep(0.5, 0.8, c.r));
+  float block = cov * (1.0 - exp(-tau * 0.5));
   return 1.0 - cloudParams.y * block;
 }
 
