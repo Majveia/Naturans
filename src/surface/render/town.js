@@ -159,10 +159,11 @@ export class TownRenderer {
     }
     const tex = new THREE.CanvasTexture(cv);
     tex.flipY = false;
-    tex.minFilter = THREE.LinearMipmapLinearFilter;
+    // Smooth content (roads, pools, plateau) at 2.7 m/texel: bilinear without mips is enough and is
+    // the cheapest fetch for the surface shaders.
+    tex.minFilter = THREE.LinearFilter;
     tex.magFilter = THREE.LinearFilter;
-    tex.generateMipmaps = true;
-    tex.anisotropy = 4;
+    tex.generateMipmaps = false;
     tex.colorSpace = THREE.NoColorSpace;
     return { tex, rect: [x0, y0, 1 / (x1 - x0), 1 / (y1 - y0)] };
   }
