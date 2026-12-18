@@ -42,7 +42,9 @@ export class SkyRenderer {
   init() {
     this.mat = new THREE.RawShaderMaterial({
       glslVersion: THREE.GLSL3, vertexShader: SKY_VS, fragmentShader: SKY_FS, uniforms: { ...this.shared, gain: { value: 1 } },
-      side: THREE.BackSide, depthTest: false, depthWrite: false, transparent: true,
+      // depthTest with z = far (reversed-Z: 0): the shell shades only pixels nothing in the planet layer
+      // covered (terrain, water, town keep their own aerial perspective); it never writes depth.
+      side: THREE.BackSide, depthTest: true, depthWrite: false, transparent: true,
       blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.SrcAlphaFactor,
     });
     this.mesh = new THREE.Mesh(new THREE.SphereGeometry(ATMO.R + ATMO.top, 128, 96), this.mat);
