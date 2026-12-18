@@ -1,6 +1,6 @@
 // Shared GLSL and uniforms for everything drawn in the planet frame (terrain, water, sky, town, actors).
 import * as THREE from 'three';
-import { ATMO_GLSL } from '../atmosphere.js';
+import { ATMO_GLSL, ATMO_PARAMS } from '../atmosphere.js';
 
 export const COMMON = /* glsl */`
 precision highp float;
@@ -21,7 +21,10 @@ uniform vec3 artLights;
 
 
 // One set of uniform objects shared (by reference) by every planet-frame material.
+// The atmo* / cloud* entries are owned by the sky renderer (src/planet/render/sky.js, atmo-lut.js): the
+// scattering coefficients (from ATMO_PARAMS, see setAtmosphereSky), the LUT textures and their state.
 export function makeShared() {
+  const P = ATMO_PARAMS;
   return {
     camPlanet: { value: new THREE.Vector3() }, sunDir: { value: new THREE.Vector3() }, sunE: { value: new THREE.Vector3() },
     townOff: { value: new THREE.Vector3() }, townBasis: { value: new THREE.Matrix3() }, townMap: { value: null },
@@ -30,6 +33,12 @@ export function makeShared() {
     artRock: { value: new THREE.Vector3() }, artSand: { value: new THREE.Vector3() }, artSnow: { value: new THREE.Vector3() },
     artSeaDeep: { value: new THREE.Vector3() }, artSeaShallow: { value: new THREE.Vector3() }, artSeaRough: { value: 0.09 },
     artLights: { value: new THREE.Vector3(1, 0.72, 0.45) },
+    atmoBR: { value: new THREE.Vector3(...P.betaR) }, atmoBM: { value: P.betaM }, atmoMext: { value: P.mieExt },
+    atmoHM: { value: P.HM }, atmoG: { value: P.g }, atmoAbs: { value: new THREE.Vector3(...P.absorb) },
+    atmoBO: { value: new THREE.Vector3(...P.betaO) },
+    atmoTrans: { value: null }, atmoMS: { value: null }, atmoIrr: { value: null }, atmoSky: { value: null },
+    atmoAP: { value: null }, atmoAPT: { value: null }, atmoAPParams: { value: new THREE.Vector4(1e5, 0, 0, 0) },
+    cloudMap: { value: null }, cloudParams: { value: new THREE.Vector4(0, 0, 0, 0) },
   };
 }
 
