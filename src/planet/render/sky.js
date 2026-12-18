@@ -8,7 +8,7 @@
 // aerial perspective to the ground (dst · T + L) and draws the limb glow, from the per-frame disk LUT;
 // inscatter() then returns (0, 1) for camera rays so nothing is counted twice.
 import * as THREE from 'three';
-import { ATMO } from '../atmosphere.js';
+import { ATMO, setAtmosphereSky } from '../atmosphere.js';
 import { COMMON } from './common.js';
 import { AtmosphereLUTs, DISK_GLSL } from './atmo-lut.js';
 import { CloudRenderer } from './clouds.js';
@@ -100,6 +100,14 @@ export class SkyRenderer {
     this.mode = 'inside';
     this.clouds = new CloudRenderer(this.layer, this.shared);
     this.clouds.init(this.layer.U.engine.renderer);
+  }
+
+  // Art direction (src/planet/artdir.js preset): sky scattering coefficients (the static LUTs regenerate
+  // on the next prepare) and the cloud field (cover, kind, tint; re-baked only when cover or kind change).
+  setArtDir(a) {
+    if (!a) return;
+    if (a.sky) setAtmosphereSky(a.sky);
+    if (a.cloud && this.clouds) this.clouds.setParams(a.cloud);
   }
 
   update() {}

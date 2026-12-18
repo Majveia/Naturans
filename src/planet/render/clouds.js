@@ -20,6 +20,9 @@ import { COMMON } from './common.js';
 
 export const CLOUD_R = ATMO.R + 0.5 * (ATMO.cloudBase + ATMO.cloudTop);
 const SIZE = 512;
+const KINDS = { cumulus: 0, stratus: 1, cirrus: 2 };
+// Deck detail noise per kind: amplitude, anisotropic scale (planet frame; z = spin axis).
+const DETAIL = [[0.1, 1, 1, 1], [0.05, 1, 1, 1.5], [0.08, 0.5, 0.5, 3.0]];
 
 // Gradient noise (pcg3d hash), value range ≈ [-1, 1].
 export const NOISE_GLSL = /* glsl */`
@@ -67,6 +70,8 @@ precision highp float;
 uniform int face;
 uniform float size;
 uniform vec3 townDir;
+uniform float bias;      // added to the potential: sets the global cover (calibrated, see calibrate())
+uniform int kind;        // 0 cumulus (convective + cyclones), 1 stratus (broad decks), 2 cirrus (thin streaks)
 out vec4 o;
 ${NOISE_GLSL}
 // GL cube-map face orientation: texel (s, t) of face → direction.
@@ -146,11 +151,24 @@ void main() {
     trop = max(trop, spiral(d, c, 0.05, 3.0, 3.0, 0.004, fi, 0.0, 0.0));
   }
   pot += cyc + 0.8 * trop;
+  float tauS = clamp(0.2 + 0.25 * storm + 0.7 * conv + 0.6 * trop + 0.35 * cyc, 0.08, 1.0);
+  float top = clamp(0.18 + 0.3 * storm + 0.65 * conv + 0.6 * trop + 0.2 * cyc, 0.12, 1.0);
+  if (kind == 1) {
+    // Stratus: broad, smooth decks (marine layers, warm-front overcast); little convection.
+    pot = 0.36 + 0.06 * storm * wave - 0.08 * subtrop + 0.16 * polar + 0.5 * large + 0.05 * meso + 0.7 * cyc + 0.5 * trop;
+    tauS = clamp(0.28 + 0.15 * storm + 0.3 * cyc + 0.4 * trop, 0.15, 0.8);
+    top = clamp(0.12 + 0.1 * storm + 0.3 * trop, 0.1, 0.6);
+  } else if (kind == 2) {
+    // Cirrus: thin ice streaks drawn out along the jets, plus the cyclones' shields.
+    float streak = fbm(d * vec3(2.6, 2.6, 18.0) + 0.9 * wv, 4);
+    pot = 0.37 + 0.42 * streak + 0.18 * large + 0.06 * storm - 0.05 * subtrop + 0.45 * cyc + 0.6 * trop;
+    tauS = clamp(0.05 + 0.08 * storm + 0.25 * cyc + 0.5 * trop, 0.04, 0.7);
+    top = clamp(0.75 + 0.2 * storm, 0.6, 1.0);
+  }
+  pot += bias;
   // Clear coastal air around the town (the descent and the street are under a clear dusk sky).
   float dt = acos(clamp(dot(d, townDir), -1.0, 1.0));
   pot -= 0.7 * (1.0 - smoothstep(0.028, 0.085, dt));
-  float tauS = clamp(0.2 + 0.25 * storm + 0.7 * conv + 0.6 * trop + 0.35 * cyc, 0.08, 1.0);
-  float top = clamp(0.18 + 0.3 * storm + 0.65 * conv + 0.6 * trop + 0.2 * cyc, 0.12, 1.0);
   o = vec4(clamp(pot, 0.0, 1.0), tauS, top, 1.0);
 }`;
 
@@ -170,16 +188,18 @@ void main() {
 const DECK_FS = COMMON + NOISE_GLSL + /* glsl */`
 uniform float gain;
 uniform float pixAng;      // radians per pixel
+uniform vec3 cloudTint;    // reflectance tint (art direction)
+uniform vec4 cloudDetail;  // x: detail amplitude, yzw: anisotropic scale of the detail noise (planet frame)
 in vec3 vRel;
 out vec4 outColor;
 const float RC = ${CLOUD_R.toFixed(1)};
 float detail(vec3 p, float foot) {
-  float s = 0.0, amp = 0.10, k = 1.0 / 60000.0;
+  float s = 0.0, amp = cloudDetail.x, k = 1.0 / 60000.0;
   for (int i = 0; i < 6; i++) {
     float lam = 1.0 / k;
     float fade = 1.0 - smoothstep(0.18, 0.45, foot / lam);
     if (fade <= 0.0) break;
-    s += amp * fade * gnoise(p * k);
+    s += amp * fade * gnoise(p * k * cloudDetail.yzw);
     k *= 2.37; amp *= 0.58;
   }
   return s;
@@ -208,7 +228,7 @@ void main() {
   float Rc = 0.15 * tau / (2.0 + 0.15 * tau);
   float lit = max((mu + 0.08) / 1.08, 0.0);
   vec3 E = Tsun * lit + skyAmbient(mu, RC - A_R);
-  vec3 L = E * (Rc / PI);
+  vec3 L = E * (Rc / PI) * cloudTint;
   vec3 col;
   if (atmoAPParams.w > 0.5) {
     // Camera in space: the sky pass will apply aerial perspective down to the sea-level sphere;
@@ -236,10 +256,21 @@ export class CloudRenderer {
     const tc = T.townLocalToPlanet(0, 0, 0);
     const tl = Math.hypot(...tc);
     this.townDir = new THREE.Vector3(tc[0] / tl, tc[1] / tl, tc[2] / tl);
-    this.bake(renderer);
+    this.renderer = renderer;
+    this.params = { cover: 0.42, kind: 'cumulus', tint: [1, 1, 1] };
+    this.gen = this.makeGenerator();
+    this.rt = new THREE.WebGLCubeRenderTarget(SIZE, {
+      type: THREE.UnsignedByteType, format: THREE.RGBAFormat, generateMipmaps: true,
+      minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false,
+    });
+    this.shared.cloudMap.value = this.rt.texture;
+    this.shared.cloudParams.value.set(1, 0.85, 0, 0);
     this.mat = new THREE.RawShaderMaterial({
       glslVersion: THREE.GLSL3, vertexShader: DECK_VS, fragmentShader: DECK_FS,
-      uniforms: { ...this.shared, gain: { value: 1 }, pixAng: { value: 1e-3 } },
+      uniforms: {
+        ...this.shared, gain: { value: 1 }, pixAng: { value: 1e-3 },
+        cloudTint: { value: new THREE.Vector3(1, 1, 1) }, cloudDetail: { value: new THREE.Vector4(0.1, 1, 1, 1) },
+      },
       transparent: true, depthWrite: false, depthTest: true, side: THREE.FrontSide,
       blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
     });
@@ -247,16 +278,29 @@ export class CloudRenderer {
     this.mesh.frustumCulled = false;
     this.mesh.renderOrder = 10;
     this.layer.scene.add(this.mesh);
+    this.baked = null;
+    this.setParams(this.params);
   }
 
-  bake(renderer) {
-    const rt = new THREE.WebGLCubeRenderTarget(SIZE, {
-      type: THREE.UnsignedByteType, format: THREE.RGBAFormat, generateMipmaps: true,
-      minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false,
-    });
+  // Art direction: { cover (global cloud fraction), kind ('cumulus' | 'stratus' | 'cirrus'), tint [3] }.
+  // Re-bakes the field only when cover or kind change.
+  setParams({ cover = 0.42, kind = 'cumulus', tint = [1, 1, 1] } = {}) {
+    const k = KINDS[kind] ?? 0;
+    this.params = { cover, kind, tint };
+    this.mat.uniforms.cloudTint.value.set(tint[0], tint[1], tint[2]);
+    this.mat.uniforms.cloudDetail.value.set(...DETAIL[k]);
+    const key = `${k}:${cover.toFixed(3)}`;
+    if (this.baked === key) return;
+    const bias = this.calibrate(k, cover);
+    this.bake(this.rt, SIZE, k, bias);
+    this.baked = key;
+    this.bias = bias;
+  }
+
+  makeGenerator() {
     const mat = new THREE.RawShaderMaterial({
       glslVersion: THREE.GLSL3, vertexShader: GEN_VS, fragmentShader: GEN_FS,
-      uniforms: { face: { value: 0 }, size: { value: SIZE }, townDir: { value: this.townDir } },
+      uniforms: { face: { value: 0 }, size: { value: SIZE }, townDir: { value: this.townDir }, bias: { value: 0 }, kind: { value: 0 } },
       depthTest: false, depthWrite: false, blending: THREE.NoBlending,
     });
     const g = new THREE.BufferGeometry();
@@ -265,19 +309,49 @@ export class CloudRenderer {
     quad.frustumCulled = false;
     const scene = new THREE.Scene();
     scene.add(quad);
-    const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-    const prev = renderer.getRenderTarget();
+    return { mat, scene, cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1) };
+  }
+
+  bake(rt, size, kind, bias) {
+    const r = this.renderer, G = this.gen;
+    G.mat.uniforms.size.value = size;
+    G.mat.uniforms.kind.value = kind;
+    G.mat.uniforms.bias.value = bias;
+    const prev = r.getRenderTarget();
     for (let f = 0; f < 6; f++) {
-      mat.uniforms.face.value = f;
-      renderer.setRenderTarget(rt, f);
-      renderer.render(scene, cam);
+      G.mat.uniforms.face.value = f;
+      r.setRenderTarget(rt, f);
+      r.render(G.scene, G.cam);
     }
-    renderer.setRenderTarget(prev);
-    mat.dispose();
-    g.dispose();
-    this.rt = rt;
-    this.shared.cloudMap.value = rt.texture;
-    this.shared.cloudParams.value.set(1, 0.85, 0, 0);
+    r.setRenderTarget(prev);
+  }
+
+  // Bias that makes the potential exceed 0.5 on exactly `cover` of the sphere: bake a 64² field,
+  // read it back and take the solid-angle-weighted quantile.
+  calibrate(kind, cover) {
+    const n = 64;
+    const rt = new THREE.WebGLCubeRenderTarget(n, { type: THREE.UnsignedByteType, format: THREE.RGBAFormat, generateMipmaps: false, depthBuffer: false });
+    this.bake(rt, n, kind, 0);
+    const hist = new Float64Array(256);
+    const buf = new Uint8Array(n * n * 4);
+    let total = 0;
+    for (let f = 0; f < 6; f++) {
+      this.renderer.readRenderTargetPixels(rt, 0, 0, n, n, buf, f);
+      for (let y = 0; y < n; y++) {
+        const t = ((y + 0.5) / n) * 2 - 1;
+        for (let x = 0; x < n; x++) {
+          const s = ((x + 0.5) / n) * 2 - 1;
+          const w = 1 / (1 + s * s + t * t) ** 1.5;
+          hist[buf[(y * n + x) * 4]] += w;
+          total += w;
+        }
+      }
+    }
+    rt.dispose();
+    const target = Math.min(Math.max(cover, 0), 1) * total;
+    let acc = 0, v = 255;
+    for (; v > 0; v--) { acc += hist[v]; if (acc >= target) break; }
+    return 0.5 - v / 255;
   }
 
   prepare(ctx, view, gain) {
