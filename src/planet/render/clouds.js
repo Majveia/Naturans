@@ -282,7 +282,11 @@ export class CloudRenderer {
       transparent: true, depthWrite: false, depthTest: true, side: THREE.FrontSide,
       blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
     });
-    this.mesh = new THREE.Mesh(new THREE.SphereGeometry(CLOUD_R * 1.0004, 256, 160), this.mat);
+    // Proxy geometry for the ray-traced deck: fine near the deck (its depth is tested against the
+    // terrain), coarse from far away, inflated so the flat facets still enclose the deck sphere.
+    this.geoNear = new THREE.SphereGeometry(CLOUD_R * 1.0004, 256, 160);
+    this.geoFar = new THREE.SphereGeometry((CLOUD_R * 1.0004) / (Math.cos(Math.PI / 64) * Math.cos(Math.PI / 80)), 64, 40);
+    this.mesh = new THREE.Mesh(this.geoNear, this.mat);
     this.mesh.frustumCulled = false;
     this.mesh.renderOrder = 10;
     this.layer.scene.add(this.mesh);
@@ -367,7 +371,8 @@ export class CloudRenderer {
     const cam = view.pos;
     const r = Math.hypot(cam[0], cam[1], cam[2]);
     this.mesh.position.set(-cam[0], -cam[1], -cam[2]);
-    this.mat.side = r > CLOUD_R ? THREE.FrontSide : THREE.BackSide;
+    this.mesh.geometry = r - CLOUD_R > 400e3 ? this.geoFar : this.geoNear;
+    this.mat.side = r > CLOUD_R * 1.0004 ? THREE.FrontSide : THREE.BackSide;
     this.mat.uniforms.gain.value = gain;
     this.mat.uniforms.pixAng.value = (2 * Math.tan((view.fov * Math.PI) / 360)) / ctx.height;
   }

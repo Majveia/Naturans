@@ -82,13 +82,16 @@ export class SkyRenderer {
       side: THREE.BackSide, depthTest: true, ...BLEND,
     });
     // From space: over everything the planet layer drew (no depth test), after it (render order).
+    // Back faces cover the same disk from outside and still cover it when the camera is between the
+    // top of the atmosphere and this proxy, where front faces would be culled.
     this.spaceMat = new THREE.RawShaderMaterial({
       glslVersion: THREE.GLSL3, vertexShader: SHELL_VS, fragmentShader: SPACE_FS,
       uniforms: { ...this.shared, ...this.luts.disk, atmoDisk: { value: this.luts.diskTexture }, gain: { value: 1 }, farZ: { value: 0 } },
-      side: THREE.FrontSide, depthTest: false, ...BLEND,
+      side: THREE.BackSide, depthTest: false, ...BLEND,
     });
-    // Slightly larger than the top of the atmosphere so the polygonal silhouette stays outside the air.
-    const geo = new THREE.SphereGeometry((ATMO.R + ATMO.top) * 1.003, 192, 128);
+    // Proxy for the ray-traced shell, 0.3 % (16 km) larger than the top of the atmosphere: at 64 × 48 the
+    // flat facets sag at most ~6 km, so they still enclose the air (the shaders discard rays that miss it).
+    const geo = new THREE.SphereGeometry((ATMO.R + ATMO.top) * 1.003, 64, 48);
     this.mesh = new THREE.Mesh(geo, this.mat);
     this.mesh.frustumCulled = false;
     this.mesh.renderOrder = -10;
