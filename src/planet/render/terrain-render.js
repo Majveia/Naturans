@@ -17,15 +17,16 @@
 // as its nearest resident ancestor; when the real chunk arrives it starts fully morphed (identical to its
 // parent by construction) and relaxes over REFINE_S seconds, so streaming never pops.
 import * as THREE from 'three';
-import { LEVELS, VERTS, INDICES, F_STRIDE, B_STRIDE, nodeBounds, nodeEdge, chunkBuilder, buildChunk, chunkIndex } from '../chunks.js';
+import { LEVELS, VERTS, INDICES, QUAD_INDICES, F_STRIDE, B_STRIDE, nodeBounds, nodeEdge, chunkBuilder, buildChunk, chunkIndex } from '../chunks.js';
 import { COMMON } from './common.js';
 import { SURFACE_GLSL, ensureArtDefaults, makeNoiseTexture } from '../../surface/render/glsl.js';
 
-const LAMBDA = 1.8;                 // range of level k = λ × node edge
-const MORPH_START = 0.62;           // morph from MORPH_START·range …
+const LAMBDA = 2.0;                 // range of level k = λ × node edge
+const MORPH_START = 0.9;            // morph from MORPH_START·range … (λ·(MORPH_START − ½) ≥ 0.71: pop-free)
 const MORPH_END = 0.985;            // … to MORPH_END·range (fully the parent grid beyond)
 const MAX_SLOTS = 448;              // chunk slots in the vertex pool (1221 vertices each)
-const MAX_DRAW = 400;               // refinement stops before a selection exceeds this
+const MAX_DRAW = 400;               // refinement stops before a selection exceeds this many nodes …
+const MAX_BLOCKS = 1100;            // … or this many quadrant blocks
 const FRUSTUM_MARGIN = (6 * Math.PI) / 180;
 const BUILD_MS = 3.5;               // play mode: chunk generation budget per frame
 const NEW_BOUNDS = 500;             // play mode: new node bounds per frame
@@ -54,6 +55,7 @@ out vec2 vTown;
 out vec3 vTs;                  // sun transmittance at the surface
 out vec3 vSky;                 // horizontal sky irradiance (per unit solar illuminance)
 out vec4 vNA;                  // km-scale noise (sampled per vertex at the vertex spacing's mip)
+flat out float vFine;          // 1 on chunks fine enough (level ≥ 10, ≤ 250 m spacing) for per-vertex sky terms
 uniform sampler2D noiseTex;
 void main() {
   int slot = gl_VertexID / ${VERTS};
@@ -62,7 +64,7 @@ void main() {
     // Outside the view: a point outside the clip volume, so the whole chunk is rejected before raster.
     gl_Position = vec4(0.0, 0.0, -2.0, 1.0);
     vN = vec3(0.0); vRel = vec3(0.0); vH = 0.0; vIns = vec3(0.0); vTr = vec3(0.0); vTown = vec2(0.0);
-    vTs = vec3(0.0); vSky = vec3(0.0); vNA = vec4(0.5);
+    vTs = vec3(0.0); vSky = vec3(0.0); vNA = vec4(0.5); vFine = 0.0;
     return;
   }
   vec4 s0 = texelFetch(slots, ivec2(2 * slot, 0), 0);
@@ -73,16 +75,23 @@ void main() {
   vN = normalize(mix(na.xyz, nb.xyz, k));
   vH = mix(pa.w, pb.w, k);
   vRel = rel;
+  // Sun transmittance and sky irradiance vary over tens of km (fast only across the terminator): per
+  // vertex on fine chunks, per fragment on coarse ones, where a triangle can span the terminator.
+  vFine = s0.w > 9.5 ? 1.0 : 0.0;
   vec3 pp = camPlanet + rel;
-  vTs = sunTransmittance(pp, sunDir);
-  vSky = skyAmbient(dot(normalize(pp), sunDir));
+  if (vFine > 0.5) { vTs = sunTransmittance(pp, sunDir); vSky = skyAmbient(dot(normalize(pp), sunDir)); }
+  else { vTs = vec3(0.0); vSky = vec3(0.0); }
   // Aerial perspective camera → vertex.
   float dist = length(rel);
   vec3 rd = rel / max(dist, 1e-3);
   vec2 ta = raySphere(camPlanet, rd, A_TOP);
   float t0 = max(ta.x, 0.0);
+  // A vertex behind the limb (its triangle straddles the horizon) integrates only to the limb: the path
+  // beyond it runs inside the planet, where the density blows up and would smear into visible pixels.
+  vec2 tg = raySphere(camPlanet, rd, A_R);
+  float t1 = tg.x > 0.0 ? min(dist, tg.x) : dist;
   vec3 tr = vec3(1.0);
-  vIns = dist > t0 ? inscatter(camPlanet, rd, t0, dist, sunDir, dist < 15000.0 ? 2 : 5, tr) : vec3(0.0);
+  vIns = t1 > t0 ? inscatter(camPlanet, rd, t0, t1, sunDir, t1 < 15000.0 ? 2 : 5, tr) : vec3(0.0);
   vTr = tr;
   vec3 tl = townOff + rel;
   vTown = vec2(dot(tl, townBasis[0]), dot(tl, townBasis[1]));
@@ -103,6 +112,7 @@ in vec2 vTown;
 in vec3 vTs;
 in vec3 vSky;
 in vec4 vNA;
+flat in float vFine;
 out vec4 outColor;
 
 // One noise octave tiling every S metres; fetched only while it still has contrast at this pixel's
@@ -182,6 +192,7 @@ void main() {
   vec3 alb = landAlbedo(nA, nB, nC, nD, nE, n, slope, wet, bump);
   float dhx = dFdx(bump), dhy = dFdy(bump);
   vec3 Ts = vTs, E = vSky;
+  if (vFine < 0.5) { Ts = sunTransmittance(pp, sunDir); E = skyAmbient(sinElev); }
   vec3 lamp = town.g * lampLux * artLights;
   vec3 col;
   if (vH < 0.0) {
@@ -233,7 +244,6 @@ export class TerrainRenderer {
     this.selected = [];          // chunks drawn this frame (entries carry .k for probes)
     this.frame = 0;
     this.stats = {};
-    this.prevWant = new Set();
   }
 
   init() {
@@ -261,7 +271,7 @@ export class TerrainRenderer {
     this.geometry = g;
     this.free = [];
     for (let s = MAX_SLOTS - 1; s >= 0; s--) this.free.push(s);
-    this.drawList = [];          // draw position → chunk
+    this.drawList = [];          // draw position → quadrant entry { c, q, pos }
     // Per-slot data texture.
     this.slotData = new Float32Array(MAX_SLOTS * 2 * 4);
     this.slotTex = new THREE.DataTexture(this.slotData, MAX_SLOTS * 2, 1, THREE.RGBAFormat, THREE.FloatType);
@@ -299,6 +309,11 @@ export class TerrainRenderer {
   }
 
   // ---- LOD selection: a pure function of the camera (inside ctx.lod.decide) ------------------------
+  // CDLOD with partial nodes: a node closer than the next level's range is split, but only the children
+  // that are themselves within that range are refined; its other quadrants are drawn by the node itself.
+  // A quadrant therefore changes level only while all of its vertices lie between the finer level's morph
+  // end and this level's morph start (λ·(MORPH_START − ½) ≥ quadrant extent), where both levels show the
+  // same grid: splits and merges are invisible. Output: [{ id, face, k, x, y, dist, mask }].
   selectNodes(view) {
     const T = this.T, R = T.R, cam = view.pos;
     const B = basis(view.q);
@@ -308,14 +323,10 @@ export class TerrainRenderer {
     const dc = Math.hypot(cam[0], cam[1], cam[2]);
     const horizon = Math.acos(Math.min(1, R / Math.max(dc, R + 0.01)));
     const cd = [cam[0] / dc, cam[1] / dc, cam[2] / dc];
-    const budget = this.harness ? Infinity : NEW_BOUNDS;
     this.newBounds = 0;
-    // Breadth-first by level, so a capped selection stops refining evenly.
-    let level = [];
-    const out = [];
     const accept = (face, k, x, y) => {
-      if (!this.harness && this.newBounds >= budget && !this.bounds.has(nodeId(face, k, x, y))) return null;
       const id = nodeId(face, k, x, y);
+      if (!this.harness && this.newBounds >= NEW_BOUNDS && !this.bounds.has(id)) return null;
       const b = this.boundsOf(id, face, k, x, y);
       const ca = b.dir[0] * cd[0] + b.dir[1] * cd[1] + b.dir[2] * cd[2];
       const ang = Math.acos(ca > 1 ? 1 : ca < -1 ? -1 : ca);
@@ -324,23 +335,26 @@ export class TerrainRenderer {
       for (const p of planes) if (rx * p[0] + ry * p[1] + rz * p[2] < -b.radius) return false;
       return { id, face, k, x, y, dist: Math.max(0, Math.hypot(rx, ry, rz) - b.radius) };
     };
+    // Breadth-first by level, so a capped selection stops refining evenly.
+    let level = [];
     for (let f = 0; f < 6; f++) { const n = accept(f, 0, 0, 0); if (n) level.push(n); }
-    let count = level.length;
+    let nodes = level.length, blocks = 4 * level.length;
+    const out = [];
     while (level.length) {
       const next = [];
       for (const n of level) {
-        let refine = n.k < LEVELS && n.dist < this.ranges[n.k + 1] && count + 3 <= MAX_DRAW;
-        let kids = null;
-        if (refine) {
-          kids = [];
-          for (let c = 0; c < 4 && refine; c++) {
+        let mask = 0;
+        if (n.k < LEVELS) {
+          const split = n.dist < this.ranges[n.k + 1];
+          for (let c = 0; c < 4; c++) {
             const m = accept(n.face, n.k + 1, 2 * n.x + (c & 1), 2 * n.y + (c >> 1));
-            if (m === null) refine = false;        // play mode: bounds budget spent, refine next frame
-            else if (m) kids.push(m);
+            if (m === false) { blocks--; continue; }                 // quadrant outside the view
+            if (split && m && m.dist < this.ranges[n.k + 1] && nodes < MAX_DRAW && blocks + 3 <= MAX_BLOCKS) {
+              next.push(m); nodes++; blocks += 3;
+            } else mask |= 1 << c;                                    // drawn as this node's quadrant
           }
-        }
-        if (refine) { count += kids.length - 1; for (const m of kids) next.push(m); }
-        else out.push({ id: n.id, face: n.face, k: n.k, x: n.x, y: n.y, dist: n.dist });
+        } else mask = 15;
+        if (mask) out.push({ id: n.id, face: n.face, k: n.k, x: n.x, y: n.y, dist: n.dist, mask });
       }
       level = next;
     }
@@ -358,14 +372,15 @@ export class TerrainRenderer {
     }
     if (!victim) return -1;
     this.cache.delete(victim.id);
-    if (victim.pos >= 0) this.removeDraw(victim);
+    for (const e of victim.ent) if (e && e.pos >= 0) this.removeDraw(e);
     return victim.slot;
   }
 
   install(n, d, protect) {
     const slot = this.allocSlot(protect);
     if (slot < 0) return null;
-    const c = { id: n.id, face: n.face, k: n.k, x: n.x, y: n.y, slot, origin: d.origin, hmin: d.hmin, hmax: d.hmax, used: this.frame, pos: -1, override: 0, born: -1 };
+    const c = { id: n.id, face: n.face, k: n.k, x: n.x, y: n.y, slot, origin: d.origin, hmin: d.hmin, hmax: d.hmax, used: this.frame, override: 0, born: -1 };
+    c.ent = [0, 1, 2, 3].map((q) => ({ c, q, pos: -1 }));
     const fo = slot * VERTS * F_STRIDE, bo = slot * VERTS * B_STRIDE;
     this.fbuf.array.set(d.f32, fo);
     this.bbuf.array.set(d.i8, bo);
@@ -378,22 +393,24 @@ export class TerrainRenderer {
     return c;
   }
 
-  addDraw(c) {
-    c.pos = this.drawList.length;
-    this.drawList.push(c);
-    this.writeIndex(c.pos);
+  // Draw list: one entry per drawn quadrant block, QUAD_INDICES indices at its position.
+  addDraw(e) {
+    e.pos = this.drawList.length;
+    this.drawList.push(e);
+    this.writeIndex(e.pos);
   }
 
-  removeDraw(c) {
+  removeDraw(e) {
     const last = this.drawList.pop();
-    if (last !== c) { this.drawList[c.pos] = last; last.pos = c.pos; this.writeIndex(c.pos); }
-    c.pos = -1;
+    if (last !== e) { this.drawList[e.pos] = last; last.pos = e.pos; this.writeIndex(e.pos); }
+    e.pos = -1;
   }
 
   writeIndex(pos) {
-    const a = this.index.array, base = this.drawList[pos].slot * VERTS, o = pos * INDICES, pat = this.pattern;
-    for (let i = 0; i < INDICES; i++) a[o + i] = pat[i] + base;
-    this.index.addUpdateRange(o, INDICES);
+    const e = this.drawList[pos];
+    const a = this.index.array, base = e.c.slot * VERTS, o = pos * QUAD_INDICES, src = e.q * QUAD_INDICES, pat = this.pattern;
+    for (let i = 0; i < QUAD_INDICES; i++) a[o + i] = pat[src + i] + base;
+    this.index.addUpdateRange(o, QUAD_INDICES);
     this.index.needsUpdate = true;
   }
 
@@ -419,80 +436,88 @@ export class TerrainRenderer {
     const sel = ctx.lod.decide('planet.nodes', () => this.selectNodes(view));
     const want = new Set();
     for (const n of sel) want.add(n.id);
-    let draw;
+    let items;                                     // [{ c, mask }]
     if (this.harness) {
       // Every selected chunk resident now (synchronous build): the frame is a pure function of t.
-      draw = [];
+      items = [];
       for (const n of sel) {
         let c = this.cache.get(n.id);
         if (!c) c = this.install(n, buildChunk(this.T, n.face, n.k, n.x, n.y), want);
-        if (c) draw.push(c);
+        if (c) items.push({ c, mask: n.mask });
       }
     } else {
-      draw = this.streamSelection(sel, want, ctx);
+      items = this.streamSelection(sel, want);
     }
-    for (const c of draw) c.used = this.frame;
     // Rewrite only the draw positions that changed.
-    const drawSet = new Set(draw);
-    for (let i = this.drawList.length - 1; i >= 0; i--) { const c = this.drawList[i]; if (!drawSet.has(c)) this.removeDraw(c); }
-    for (const c of draw) if (c.pos < 0) this.addDraw(c);
-    this.selected = draw;
+    const keep = new Set();
+    for (const it of items) { it.c.used = this.frame; for (let q = 0; q < 4; q++) if ((it.mask >> q) & 1) keep.add(it.c.ent[q]); }
+    for (let i = this.drawList.length - 1; i >= 0; i--) { const e = this.drawList[i]; if (!keep.has(e)) this.removeDraw(e); }
+    // New blocks join finest (nearest) first, so the draw order runs roughly front to back.
+    for (let i = items.length - 1; i >= 0; i--) {
+      const it = items[i];
+      for (let q = 0; q < 4; q++) if ((it.mask >> q) & 1 && it.c.ent[q].pos < 0) this.addDraw(it.c.ent[q]);
+    }
+    this.selected = items.map((it) => it.c);
+    this.drawnSet = new Set(this.selected);
     this.stats.selected = sel.length;
-    this.stats.drawn = draw.length;
+    this.stats.drawn = items.length;
+    this.stats.blocks = this.drawList.length;
   }
 
-  // Play mode: draw what is resident, fall back to the nearest resident ancestor (or, on a merge, to the
-  // still-resident children) for what is not, and queue the missing chunks.
-  streamSelection(sel, want, ctx) {
+  // Play mode: draw what is resident; for what is not, the resident children (on a merge) or the nearest
+  // resident ancestor stand in, and the missing chunks are queued.
+  streamSelection(sel, want) {
     const protect = new Set(want);
-    const draw = new Set();
+    const items = [];
     const fallback = new Set();
     const now = performance.now() / 1000;
-    const prev = new Set(this.selected);
+    const prevDrawn = this.drawnSet || new Set();
+    const prevFallback = this.prevFallback || new Set();
     for (const n of sel) {
-      const c = this.cache.get(n.id);
-      // Ancestors stay resident (they are every node's fallback) and are built first.
+      // Ancestors stay resident (they are every node's stand-in) and are built first.
       let a = n, anc = null;
       while (a.k > 0) {
-        a = { face: a.face, k: a.k - 1, x: a.x >> 1, y: a.y >> 1 };
+        a = { face: a.face, k: a.k - 1, x: a.x >> 1, y: a.y >> 1, dist: n.dist };
         a.id = nodeId(a.face, a.k, a.x, a.y);
         protect.add(a.id);
-        if (!this.cache.has(a.id) && !this.jobs.has(a.id)) { a.dist = n.dist; this.jobs.set(a.id, { gen: chunkBuilder(this.T, a.face, a.k, a.x, a.y), node: a }); }
+        if (!this.cache.has(a.id) && !this.jobs.has(a.id)) this.jobs.set(a.id, { gen: chunkBuilder(this.T, a.face, a.k, a.x, a.y), node: a });
         if (!anc && this.cache.has(a.id)) anc = this.cache.get(a.id);
       }
-      if (c) { draw.add(c); continue; }
+      const c = this.cache.get(n.id);
+      if (c) { items.push({ c, mask: n.mask }); continue; }
       if (!this.jobs.has(n.id)) this.jobs.set(n.id, { gen: chunkBuilder(this.T, n.face, n.k, n.x, n.y), node: n });
-      // Merge: the children drawn last frame stand in until the parent arrives.
-      const kids = [0, 1, 2, 3].map((q) => this.cache.get(nodeId(n.face, n.k + 1, 2 * n.x + (q & 1), 2 * n.y + (q >> 1))));
-      if (n.k < LEVELS && kids.every((q) => q)) { for (const q of kids) { draw.add(q); protect.add(q.id); } continue; }
+      // Merge: resident children cover exactly the quadrants this node would draw.
+      if (n.k < LEVELS) {
+        const kids = [0, 1, 2, 3].map((q) => ((n.mask >> q) & 1 ? this.cache.get(nodeId(n.face, n.k + 1, 2 * n.x + (q & 1), 2 * n.y + (q >> 1))) : null));
+        if ([0, 1, 2, 3].every((q) => !((n.mask >> q) & 1) || kids[q])) {
+          for (const k of kids) if (k) { items.push({ c: k, mask: 15 }); protect.add(k.id); }
+          continue;
+        }
+      }
       if (anc) { fallback.add(anc); this.stats.fallback++; }
     }
-    // A fallback ancestor replaces every selected chunk below it (no overlaps).
-    const out = [];
-    for (const c of draw) {
-      let covered = false;
-      for (let k = c.k - 1, x = c.x >> 1, y = c.y >> 1; k >= 0 && !covered; k--, x >>= 1, y >>= 1) {
+    // A stand-in ancestor is drawn whole and replaces everything selected below it (no overlaps).
+    const covered = (c) => {
+      for (let k = c.k - 1, x = c.x >> 1, y = c.y >> 1; k >= 0; k--, x >>= 1, y >>= 1) {
         const a = this.cache.get(nodeId(c.face, k, x, y));
-        if (a && fallback.has(a)) covered = true;
+        if (a && fallback.has(a)) return true;
       }
-      if (!covered) out.push(c);
-    }
-    for (const a of fallback) {
-      let covered = false;
-      for (let k = a.k - 1, x = a.x >> 1, y = a.y >> 1; k >= 0 && !covered; k--, x >>= 1, y >>= 1) {
-        const b = this.cache.get(nodeId(a.face, k, x, y));
-        if (b && fallback.has(b)) covered = true;
+      return false;
+    };
+    const out = [];
+    for (const it of items) if (!fallback.has(it.c) && !covered(it.c)) out.push(it);
+    for (const a of fallback) if (!covered(a)) out.push({ c: a, mask: 15 });
+    // Chunks that replace a stand-in start as their parent's shape and relax (pop-free streaming).
+    for (const it of out) {
+      const c = it.c;
+      if (prevDrawn.has(c)) continue;
+      for (let k = c.k - 1, x = c.x >> 1, y = c.y >> 1; k >= 0; k--, x >>= 1, y >>= 1) {
+        const a = this.cache.get(nodeId(c.face, k, x, y));
+        if (a && prevFallback.has(a)) { c.born = now; break; }
       }
-      if (!covered) out.push(a);
     }
-    // Refinements that replace a fallback start as their parent and relax (pop-free streaming).
-    for (const c of out) {
-      if (prev.has(c)) continue;
-      const p = c.k > 0 ? this.cache.get(nodeId(c.face, c.k - 1, c.x >> 1, c.y >> 1)) : null;
-      if (p && prev.has(p) && !this.prevWant.has(p.id)) c.born = now;
-    }
-    this.prevWant = want;
-    for (const c of out) c.override = c.born >= 0 ? Math.max(0, 1 - (now - c.born) / REFINE_S) : 0;
+    this.prevFallback = fallback;
+    for (const it of out) it.c.override = it.c.born >= 0 ? Math.max(0, 1 - (now - it.c.born) / REFINE_S) : 0;
     this.pump(protect);
     return out;
   }
@@ -503,7 +528,7 @@ export class TerrainRenderer {
     const tanV = Math.tan((view.fov * Math.PI) / 360), tanH = tanV * view.aspect;
     const planes = frustumPlanes(B, Math.atan(tanH), Math.atan(tanV));
     let vis = 0;
-    for (const c of this.drawList) {
+    for (const c of this.selected) {
       const o = c.slot * 8;
       const rx = c.origin[0] - cam[0], ry = c.origin[1] - cam[1], rz = c.origin[2] - cam[2];
       d[o] = rx; d[o + 1] = ry; d[o + 2] = rz; d[o + 3] = c.k;
@@ -518,13 +543,15 @@ export class TerrainRenderer {
       d[o + 4] = v; d[o + 5] = this.harness ? 0 : c.override; d[o + 6] = 0; d[o + 7] = 0;
     }
     this.slotTex.needsUpdate = true;
-    this.geometry.setDrawRange(0, this.drawList.length * INDICES);
+    this.geometry.setDrawRange(0, this.drawList.length * QUAD_INDICES);
     this.stats.visible = vis;
     // The sky shell blends with dst × transmittance and writes alpha 0 on rays that hit the sea-level
     // sphere. If it is drawn after us (three.js puts transparent materials after opaque ones) it erases
     // the ground below the horizon, so the terrain then joins the transparent list behind it.
+    // Opaque or not, the terrain draws after the town (renderOrder 0 / 1) so buildings reject the ground
+    // behind them before it is shaded.
     const after = afterSky(this.layer);
-    this.mesh.renderOrder = after ? 2 : 0;
+    this.mesh.renderOrder = after ? 2 : 1;
     this.mat.uniforms.gain.value = gain;
     this.mat.blending = additive ? THREE.AdditiveBlending : THREE.NoBlending;
     this.mat.transparent = additive || after;

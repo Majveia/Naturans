@@ -187,33 +187,34 @@ function skirtBorder() {
   return out;
 }
 
-// Index pattern of one chunk (relative vertex ids 0..VERTS-1): 32×32 quads split along (i,j)→(i+1,j+1),
-// counter-clockwise seen from outside, then the four skirt strips facing outward.
+// Index pattern of one chunk (relative vertex ids 0..VERTS-1) in four quadrant blocks of QUAD_INDICES
+// (quadrant q = qx + 2·qy, the same numbering as the child nodes), so a node can be drawn partially, with
+// its other quadrants covered by its children (CDLOD). Each block holds its 16×16 quads, split along
+// (i,j)→(i+1,j+1) and counter-clockwise seen from outside, then the skirt strips of its two outer edges,
+// facing outward.
+export const QUAD_INDICES = INDICES / 4;   // 1728
 let sharedIndex = null;
 export function chunkIndex() {
   if (sharedIndex) return sharedIndex;
   const idx = new Uint16Array(INDICES);
   let o = 0;
-  for (let b = 0; b < CHUNK; b++) for (let a = 0; a < CHUNK; a++) {
-    const v00 = b * N1 + a, v10 = v00 + 1, v01 = v00 + N1, v11 = v01 + 1;
-    idx[o++] = v00; idx[o++] = v10; idx[o++] = v11;
-    idx[o++] = v00; idx[o++] = v11; idx[o++] = v01;
-  }
-  const G = GRID_VERTS;
+  const G = GRID_VERTS, Hq = CHUNK / 2;
+  // Border vertex and skirt vertex of edge (0 bottom, 1 top, 2 left, 3 right) at position i.
   const E = (edge, i) => [[i, CHUNK * N1 + i, i * N1, i * N1 + CHUNK][edge], G + edge * N1 + i];
-  for (let i = 0; i < CHUNK; i++) {
-    // bottom (outward −v): (E_a, S_a, S_a+1), (E_a, S_a+1, E_a+1)
-    let [e0, s0] = E(0, i), [e1, s1] = E(0, i + 1);
-    idx[o++] = e0; idx[o++] = s0; idx[o++] = s1; idx[o++] = e0; idx[o++] = s1; idx[o++] = e1;
-    // top (outward +v): (E_a+1, S_a+1, S_a), (E_a+1, S_a, E_a)
-    [e0, s0] = E(1, i); [e1, s1] = E(1, i + 1);
-    idx[o++] = e1; idx[o++] = s1; idx[o++] = s0; idx[o++] = e1; idx[o++] = s0; idx[o++] = e0;
-    // left (outward −u): (E_b+1, S_b+1, S_b), (E_b+1, S_b, E_b)
-    [e0, s0] = E(2, i); [e1, s1] = E(2, i + 1);
-    idx[o++] = e1; idx[o++] = s1; idx[o++] = s0; idx[o++] = e1; idx[o++] = s0; idx[o++] = e0;
-    // right (outward +u): (E_b, S_b, S_b+1), (E_b, S_b+1, E_b+1)
-    [e0, s0] = E(3, i); [e1, s1] = E(3, i + 1);
-    idx[o++] = e0; idx[o++] = s0; idx[o++] = s1; idx[o++] = e0; idx[o++] = s1; idx[o++] = e1;
+  const skirt = (edge, i) => {
+    const [e0, s0] = E(edge, i), [e1, s1] = E(edge, i + 1);
+    if (edge === 0 || edge === 3) { idx[o++] = e0; idx[o++] = s0; idx[o++] = s1; idx[o++] = e0; idx[o++] = s1; idx[o++] = e1; }
+    else { idx[o++] = e1; idx[o++] = s1; idx[o++] = s0; idx[o++] = e1; idx[o++] = s0; idx[o++] = e0; }
+  };
+  for (let q = 0; q < 4; q++) {
+    const qx = q & 1, qy = q >> 1;
+    for (let b = qy * Hq; b < qy * Hq + Hq; b++) for (let a = qx * Hq; a < qx * Hq + Hq; a++) {
+      const v00 = b * N1 + a, v10 = v00 + 1, v01 = v00 + N1, v11 = v01 + 1;
+      idx[o++] = v00; idx[o++] = v10; idx[o++] = v11;
+      idx[o++] = v00; idx[o++] = v11; idx[o++] = v01;
+    }
+    for (let i = qx * Hq; i < qx * Hq + Hq; i++) skirt(qy ? 1 : 0, i);
+    for (let i = qy * Hq; i < qy * Hq + Hq; i++) skirt(qx ? 3 : 2, i);
   }
   sharedIndex = idx;
   return idx;
