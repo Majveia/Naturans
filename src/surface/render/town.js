@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { TOWN_SITE } from '../town-layout.js';
 import { COMMON } from '../../planet/render/common.js';
 import { logFade } from '../../engine/lod.js';
+import { afterSky } from '../../planet/render/terrain-render.js';
 
 const BLD_VS = COMMON + /* glsl */`
 in vec3 position;
@@ -212,7 +213,10 @@ export class TownRenderer {
     this.group.visible = this.gain > 0;
     this.mat.uniforms.gain.value = gain * this.gain;
     this.mat.uniforms.windowLum.value = 0.035 * view.exposure;   // ~35 cd/m² lit window
+    // Draw after the sky shell when it would otherwise overwrite us (see terrain-render.js afterSky).
+    const after = afterSky(this.layer);
+    this.mesh.renderOrder = after ? 1 : 0;
     this.mat.blending = additive ? THREE.AdditiveBlending : THREE.NoBlending;
-    this.mat.transparent = additive;
+    this.mat.transparent = additive || after;
   }
 }

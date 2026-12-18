@@ -203,15 +203,27 @@ export class TerrainRenderer {
     const cam = view.pos;
     const g = this.group;
     g.clear();
+    // The sky shell blends with dst × transmittance and writes alpha 0 on rays that hit the sea-level
+    // sphere. If it is drawn after us (three.js puts transparent materials after opaque ones) it erases
+    // the ground below the horizon, so the terrain then joins the transparent list behind it.
+    const after = afterSky(this.layer);
     for (const c of this.selected) {
       c.mesh.position.set(c.origin[0] - cam[0], c.origin[1] - cam[1], c.origin[2] - cam[2]);
+      c.mesh.renderOrder = after ? 2 : 0;
       g.add(c.mesh);
-      if (c.water) { c.water.position.copy(c.mesh.position); g.add(c.water); }
+      if (c.water) { c.water.position.copy(c.mesh.position); c.water.renderOrder = after ? 3 : 0; g.add(c.water); }
     }
     for (const m of [this.terrainMat, this.waterMat]) {
       m.uniforms.gain.value = gain;
       m.blending = additive ? THREE.AdditiveBlending : THREE.NoBlending;
-      m.transparent = additive;
+      m.transparent = additive || after;
     }
   }
+}
+
+// True when the planet layer's sky shell would be drawn after opaque geometry without a depth test
+// (and so overwrite it): planet-frame geometry must then render after it.
+export function afterSky(layer) {
+  const m = layer.sky && layer.sky.mat;
+  return !!(m && m.transparent && !m.depthTest);
 }
