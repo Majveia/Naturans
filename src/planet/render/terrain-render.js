@@ -21,7 +21,7 @@ import { LEVELS, VERTS, INDICES, F_STRIDE, B_STRIDE, nodeBounds, nodeEdge, chunk
 import { COMMON } from './common.js';
 import { SURFACE_GLSL, ensureArtDefaults, makeNoiseTexture } from '../../surface/render/glsl.js';
 
-const LAMBDA = 2.0;                 // range of level k = λ × node edge
+const LAMBDA = 1.8;                 // range of level k = λ × node edge
 const MORPH_START = 0.62;           // morph from MORPH_START·range …
 const MORPH_END = 0.985;            // … to MORPH_END·range (fully the parent grid beyond)
 const MAX_SLOTS = 448;              // chunk slots in the vertex pool (1221 vertices each)
@@ -233,6 +233,7 @@ export class TerrainRenderer {
     this.selected = [];          // chunks drawn this frame (entries carry .k for probes)
     this.frame = 0;
     this.stats = {};
+    this.prevWant = new Set();
   }
 
   init() {
@@ -398,6 +399,7 @@ export class TerrainRenderer {
 
   // Play mode: advance chunk generation (coarse levels first, then nearest) within the time budget.
   pump(protect) {
+    for (const id of this.jobs.keys()) if (!protect.has(id)) this.jobs.delete(id);
     if (!this.jobs.size) return;
     const t0 = performance.now();
     const order = [...this.jobs.values()].sort((a, b) => a.node.k - b.node.k || a.node.dist - b.node.dist);
@@ -462,7 +464,7 @@ export class TerrainRenderer {
       if (!this.jobs.has(n.id)) this.jobs.set(n.id, { gen: chunkBuilder(this.T, n.face, n.k, n.x, n.y), node: n });
       // Merge: the children drawn last frame stand in until the parent arrives.
       const kids = [0, 1, 2, 3].map((q) => this.cache.get(nodeId(n.face, n.k + 1, 2 * n.x + (q & 1), 2 * n.y + (q >> 1))));
-      if (n.k < LEVELS && kids.every((q) => q && prev.has(q))) { for (const q of kids) { draw.add(q); protect.add(q.id); } continue; }
+      if (n.k < LEVELS && kids.every((q) => q)) { for (const q of kids) { draw.add(q); protect.add(q.id); } continue; }
       if (anc) { fallback.add(anc); this.stats.fallback++; }
     }
     // A fallback ancestor replaces every selected chunk below it (no overlaps).
@@ -487,8 +489,9 @@ export class TerrainRenderer {
     for (const c of out) {
       if (prev.has(c)) continue;
       const p = c.k > 0 ? this.cache.get(nodeId(c.face, c.k - 1, c.x >> 1, c.y >> 1)) : null;
-      if (p && prev.has(p) && !want.has(p.id)) c.born = now;
+      if (p && prev.has(p) && !this.prevWant.has(p.id)) c.born = now;
     }
+    this.prevWant = want;
     for (const c of out) c.override = c.born >= 0 ? Math.max(0, 1 - (now - c.born) / REFINE_S) : 0;
     this.pump(protect);
     return out;
