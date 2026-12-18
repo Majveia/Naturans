@@ -14,8 +14,9 @@
 //
 // Harness mode builds missing chunks synchronously, so every frame is a pure function of t. Play mode
 // streams: generation is time-sliced (coarse levels first) and a node that is not resident yet is drawn
-// as its nearest resident ancestor; when the real chunk arrives it starts fully morphed (identical to its
-// parent by construction) and relaxes over REFINE_S seconds, so streaming never pops.
+// as its nearest resident ancestor (the six face roots are built on demand, so there always is one); when
+// the real chunk arrives it starts fully morphed (identical to its parent by construction) and relaxes
+// over REFINE_S seconds, so streaming never pops.
 import * as THREE from 'three';
 import { LEVELS, VERTS, INDICES, QUAD_INDICES, F_STRIDE, B_STRIDE, nodeBounds, nodeEdge, chunkBuilder, buildChunk, chunkIndex } from '../chunks.js';
 import { COMMON } from './common.js';
@@ -473,6 +474,15 @@ export class TerrainRenderer {
     const now = performance.now() / 1000;
     const prevDrawn = this.drawnSet || new Set();
     const prevFallback = this.prevFallback || new Set();
+    // The face roots are every node's last stand-in: a missing one is built now (~2 ms, once), so the
+    // surface is complete even on the first frame of a cold start.
+    for (const n of sel) protect.add(nodeId(n.face, 0, 0, 0));
+    for (const n of sel) {
+      const rid = nodeId(n.face, 0, 0, 0);
+      if (this.cache.has(rid)) continue;
+      this.jobs.delete(rid);
+      this.install({ id: rid, face: n.face, k: 0, x: 0, y: 0 }, buildChunk(this.T, n.face, 0, 0, 0), protect);
+    }
     for (const n of sel) {
       // Ancestors stay resident (they are every node's stand-in) and are built first.
       let a = n, anc = null;
